@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://c4jlnjoio1l8h"]
 
+[ext_resource type="PackedScene" uid="uid://wa86c8dy4td6" path="res://scenes/player/Player.tscn" id="1_espmd"]
+
 [node name="Sandbox" type="Node2D" unique_id=1696550558]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1335108613]
+zoom = Vector2(4, 4)
+
+[node name="Player" parent="." unique_id=216847404 instance=ExtResource("1_espmd")]

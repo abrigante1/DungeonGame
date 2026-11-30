@@ -1,124 +1,7 @@
 [gd_scene format=3 uid="uid://wa86c8dy4td6"]
 
-[ext_resource type="Texture2D" uid="uid://dgigiho3jataw" path="res://assets/characters/protoype/idle.png" id="1_wr5hl"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1eyyu"]
-atlas = ExtResource("1_wr5hl")
-region = Rect2(8, 7, 16, 16)
-
-[sub_resource type="Animation" id="Animation_gfjak"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture:region")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Rect2(8, 7, 16, 16)]
-}
-
-[sub_resource type="Animation" id="Animation_4kuee"]
-resource_name = "idle_down"
-length = 0.6667000198692085
-loop_mode = 1
-step = 0.33333334
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture:region")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 0.6666667),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [Rect2(8, 7, 16, 16), Rect2(40, 7, 16, 16), Rect2(8, 7, 16, 16)]
-}
-
-[sub_resource type="Animation" id="Animation_524rm"]
-resource_name = "idle_side"
-length = 0.6667000198692085
-loop_mode = 1
-step = 0.33333334
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture:region")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3333333, 0.66666675),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [Rect2(8, 39, 16, 16), Rect2(40, 39, 16, 16), Rect2(8, 39, 16, 16)]
-}
-
-[sub_resource type="Animation" id="Animation_tpg5x"]
-resource_name = "idle_up"
-length = 0.6667000198692085
-loop_mode = 1
-step = 0.33333334
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture:region")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.33333337, 0.66666675),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [Rect2(8, 71, 16, 16), Rect2(40, 71, 16, 16), Rect2(8, 71, 16, 16)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_c3xxp"]
-_data = {
-&"RESET": SubResource("Animation_gfjak"),
-&"idle_down": SubResource("Animation_4kuee"),
-&"idle_side": SubResource("Animation_524rm"),
-&"idle_up": SubResource("Animation_tpg5x")
-}
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wr5hl"]
-animation = &"idle_side"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gfjak"]
-animation = &"idle_side"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4kuee"]
-animation = &"idle_up"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_524rm"]
-animation = &"idle_down"
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_tpg5x"]
-blend_mode = 1
-blend_point_0/node = SubResource("AnimationNodeAnimation_wr5hl")
-blend_point_0/pos = Vector2(-1, 0)
-blend_point_0/name = &"idle_side_left"
-blend_point_1/node = SubResource("AnimationNodeAnimation_gfjak")
-blend_point_1/pos = Vector2(1, 0)
-blend_point_1/name = &"idle_side_right"
-blend_point_2/node = SubResource("AnimationNodeAnimation_4kuee")
-blend_point_2/pos = Vector2(0, -1)
-blend_point_2/name = &"idle_up"
-blend_point_3/node = SubResource("AnimationNodeAnimation_524rm")
-blend_point_3/pos = Vector2(0, 1)
-blend_point_3/name = &"idle_down"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c3xxp"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_1eyyu"]
-states/Movement/node = SubResource("AnimationNodeBlendSpace2D_tpg5x")
-states/Movement/position = Vector2(523.6667, 84.81063)
-states/Start/position = Vector2(205.33334, 84.55449)
-transitions = ["Start", "Movement", SubResource("AnimationNodeStateMachineTransition_c3xxp")]
-graph_offset = Vector2(-179, -107)
+[ext_resource type="Script" uid="uid://cno2c4ln6gy7j" path="res://scripts/player/player.gd" id="1_gfjak"]
+[ext_resource type="PackedScene" uid="uid://4ira2a0oo7hm" path="res://scenes/characters/prototype/char_prototype_animated_sprite.tscn" id="1_wr5hl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1eyyu"]
 size = Vector2(16, 16)
@@ -130,18 +13,9 @@ size = Vector2(8, 16)
 size = Vector2(16, 16)
 
 [node name="Player" type="CharacterBody2D" unique_id=216847404]
+script = ExtResource("1_gfjak")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=619308239]
-texture = SubResource("AtlasTexture_1eyyu")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1980861273]
-libraries/ = SubResource("AnimationLibrary_c3xxp")
-
-[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1828646628]
-tree_root = SubResource("AnimationNodeStateMachine_1eyyu")
-advance_expression_base_node = NodePath("..")
-anim_player = NodePath("../AnimationPlayer")
-parameters/Movement/blend_position = Vector2(0, 0)
+[node name="Sprite2D" parent="." unique_id=51658010 instance=ExtResource("1_wr5hl")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=101871282]
 shape = SubResource("RectangleShape2D_1eyyu")
@@ -158,7 +32,3 @@ debug_color = Color(0.96917516, 0, 0.466192, 0.41960785)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox2D" unique_id=742316881]
 shape = SubResource("RectangleShape2D_v42im")
 debug_color = Color(0, 0.6456054, 0.26315576, 0.41960785)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1069741590]
-scale = Vector2(1.0038621, 1.0166252)
-zoom = Vector2(4, 4)
