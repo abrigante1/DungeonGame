@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c4jlnjoio1l8h"]
 
-[ext_resource type="PackedScene" uid="uid://wa86c8dy4td6" path="res://scenes/player/Player.tscn" id="1_espmd"]
+[ext_resource type="PackedScene" uid="uid://wa86c8dy4td6" path="res://scenes/characters/player/player.tscn" id="1_espmd"]
+[ext_resource type="PackedScene" uid="uid://4ira2a0oo7hm" path="res://scenes/characters/utility/char_directional_sprite.tscn" id="2_hxtk3"]
 
 [node name="Sandbox" type="Node2D" unique_id=1696550558]
 
@@ -8,3 +9,7 @@
 zoom = Vector2(4, 4)
 
 [node name="Player" parent="." unique_id=216847404 instance=ExtResource("1_espmd")]
+
+[node name="DirectionalSprite" parent="." unique_id=51658010 instance=ExtResource("2_hxtk3")]
+position = Vector2(-31.07869, 21.600521)
+region_rect = Rect2(8, 39, 16, 16)

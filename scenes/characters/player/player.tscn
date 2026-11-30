@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://wa86c8dy4td6"]
 
-[ext_resource type="Script" uid="uid://cno2c4ln6gy7j" path="res://scripts/player/player.gd" id="1_gfjak"]
-[ext_resource type="PackedScene" uid="uid://4ira2a0oo7hm" path="res://scenes/characters/prototype/char_prototype_animated_sprite.tscn" id="1_wr5hl"]
+[ext_resource type="Script" uid="uid://cno2c4ln6gy7j" path="res://scenes/characters/player/player.gd" id="1_gfjak"]
+[ext_resource type="PackedScene" uid="uid://4ira2a0oo7hm" path="res://scenes/characters/utility/char_directional_sprite.tscn" id="2_t61fv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1eyyu"]
 size = Vector2(16, 16)
@@ -15,12 +15,15 @@ size = Vector2(16, 16)
 [node name="Player" type="CharacterBody2D" unique_id=216847404]
 script = ExtResource("1_gfjak")
 
-[node name="Sprite2D" parent="." unique_id=51658010 instance=ExtResource("1_wr5hl")]
+[node name="DirectionalSprite" parent="." unique_id=51658010 instance=ExtResource("2_t61fv")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=101871282]
 shape = SubResource("RectangleShape2D_1eyyu")
 
 [node name="Hurtbox2D" type="Area2D" parent="." unique_id=1888860707]
+visible = false
+monitoring = false
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox2D" unique_id=507600060]
 position = Vector2(8, 0)
@@ -28,6 +31,9 @@ shape = SubResource("RectangleShape2D_npwbq")
 debug_color = Color(0.96917516, 0, 0.466192, 0.41960785)
 
 [node name="Hitbox2D" type="Area2D" parent="." unique_id=932697202]
+visible = false
+monitoring = false
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox2D" unique_id=742316881]
 shape = SubResource("RectangleShape2D_v42im")
