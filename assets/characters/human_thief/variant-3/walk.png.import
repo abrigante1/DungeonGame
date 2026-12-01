@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://di1rmh5eacdn"
-path="res://.godot/imported/shadow_death.png-839c797c474c58a565b2751b6eacd835.ctex"
+uid="uid://dtikomc2vey65"
+path="res://.godot/imported/walk.png-d58ca90c32a1609d51c704bc46b1283f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/protoype/shadow_death.png"
-dest_files=["res://.godot/imported/shadow_death.png-839c797c474c58a565b2751b6eacd835.ctex"]
+source_file="res://assets/characters/human_thief/variant-3/walk.png"
+dest_files=["res://.godot/imported/walk.png-d58ca90c32a1609d51c704bc46b1283f.ctex"]
 
 [params]
 

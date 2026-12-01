@@ -1,321 +1,37 @@
 [gd_scene format=3 uid="uid://4ira2a0oo7hm"]
 
-[ext_resource type="Texture2D" uid="uid://bny2lv0yuyhbo" path="res://assets/characters/protoype/walk.png" id="1_4e8uw"]
 [ext_resource type="Script" uid="uid://dmgfyxvlibnvb" path="res://scenes/characters/utility/char_directional_sprite.gd" id="2_4e8uw"]
+[ext_resource type="AnimationNodeStateMachine" uid="uid://dln05ly51th8i" path="res://scenes/characters/utility/anim-tree_directional_sprite.tres" id="3_b4i8k"]
 [ext_resource type="Texture2D" uid="uid://dgigiho3jataw" path="res://assets/characters/protoype/idle.png" id="3_hkm00"]
+[ext_resource type="Script" uid="uid://bqujx3m7csxc8" path="res://scenes/characters/utility/res_directional_sprite_variant_set.gd" id="3_vghpn"]
+[ext_resource type="Texture2D" uid="uid://bny2lv0yuyhbo" path="res://assets/characters/protoype/walk.png" id="4_0xeai"]
+[ext_resource type="Texture2D" uid="uid://dx85k43cy3rrn" path="res://assets/characters/protoype/hurt.png" id="4_dtnxb"]
+[ext_resource type="AnimationLibrary" uid="uid://xmgirxy0rlyc" path="res://scenes/characters/thief/anim_thief.res" id="6_vghpn"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a1tmt"]
-animation = &"idle_side"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i5l6d"]
-animation = &"idle_side"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7kqsx"]
-animation = &"idle_up"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ocwgi"]
-animation = &"idle_down"
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_im50r"]
-blend_mode = 1
-blend_point_0/node = SubResource("AnimationNodeAnimation_a1tmt")
-blend_point_0/pos = Vector2(-1, 0)
-blend_point_0/name = &"idle_side_left"
-blend_point_1/node = SubResource("AnimationNodeAnimation_i5l6d")
-blend_point_1/pos = Vector2(1, 0)
-blend_point_1/name = &"idle_side_right"
-blend_point_2/node = SubResource("AnimationNodeAnimation_7kqsx")
-blend_point_2/pos = Vector2(0, -1)
-blend_point_2/name = &"idle_up"
-blend_point_3/node = SubResource("AnimationNodeAnimation_ocwgi")
-blend_point_3/pos = Vector2(0, 1)
-blend_point_3/name = &"idle_down"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_im50r"]
-animation = &"walk_side"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7dbn5"]
-animation = &"walk_side"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lo1vp"]
-animation = &"walk_down"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gof2d"]
-animation = &"walk_up"
-
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_lo1vp"]
-blend_mode = 1
-blend_point_0/node = SubResource("AnimationNodeAnimation_im50r")
-blend_point_0/pos = Vector2(-1, 0)
-blend_point_0/name = &"walk_side_left"
-blend_point_1/node = SubResource("AnimationNodeAnimation_7dbn5")
-blend_point_1/pos = Vector2(1, 0)
-blend_point_1/name = &"walk_side_right"
-blend_point_2/node = SubResource("AnimationNodeAnimation_lo1vp")
-blend_point_2/pos = Vector2(0, 1)
-blend_point_2/name = &"walk_down"
-blend_point_3/node = SubResource("AnimationNodeAnimation_gof2d")
-blend_point_3/pos = Vector2(0, -1)
-blend_point_3/name = &"walk_up"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gof2d"]
-advance_mode = 2
-advance_expression = "input_velocity"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fh8jt"]
-advance_mode = 2
-advance_expression = "!input_velocity"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vohmh"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_y1n14"]
-states/Idle/node = SubResource("AnimationNodeBlendSpace2D_im50r")
-states/Idle/position = Vector2(361.3333, 100.296295)
-states/Walk/node = SubResource("AnimationNodeBlendSpace2D_lo1vp")
-states/Walk/position = Vector2(602, 99.77777)
-transitions = ["Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_gof2d"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_fh8jt"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_vohmh")]
-graph_offset = Vector2(-316, -84)
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6f8kr"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_1eyyu"]
-states/BaseMovement/node = SubResource("AnimationNodeStateMachine_y1n14")
-states/BaseMovement/position = Vector2(449.66666, 83.960594)
-states/End/position = Vector2(687.3333, 83.42236)
-states/Start/position = Vector2(203.33334, 84.83464)
-transitions = ["Start", "BaseMovement", SubResource("AnimationNodeStateMachineTransition_6f8kr")]
-graph_offset = Vector2(-157.58463, -79)
-
-[sub_resource type="Animation" id="Animation_gfjak"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("DirectionalSprite:region_rect")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Rect2(8, 7, 16, 16)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("DirectionalSprite:texture")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("3_hkm00")]
-}
-
-[sub_resource type="Animation" id="Animation_4kuee"]
-resource_name = "idle_down"
-loop_mode = 1
-step = 0.33333334
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("DirectionalSprite:region_rect")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 0.6666667),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [Rect2(8, 7, 16, 16), Rect2(40, 7, 16, 16), Rect2(8, 7, 16, 16)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("DirectionalSprite:texture")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("3_hkm00")]
-}
-
-[sub_resource type="Animation" id="Animation_524rm"]
-resource_name = "idle_side"
-length = 0.6667000198692085
-loop_mode = 1
-step = 0.33333334
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("DirectionalSprite:region_rect")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.33333328, 0.66666675),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [Rect2(8, 39, 16, 16), Rect2(40, 39, 16, 16), Rect2(8, 39, 16, 16)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("DirectionalSprite:texture")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("3_hkm00")]
-}
-
-[sub_resource type="Animation" id="Animation_tpg5x"]
-resource_name = "idle_up"
-length = 0.6667000198692085
-loop_mode = 1
-step = 0.33333334
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("DirectionalSprite:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("3_hkm00")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("DirectionalSprite:region_rect")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.33333337, 0.66666675),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [Rect2(8, 71, 16, 16), Rect2(40, 71, 16, 16), Rect2(8, 71, 16, 16)]
-}
-
-[sub_resource type="Animation" id="Animation_ocwgi"]
-resource_name = "walk_down"
-loop_mode = 1
-step = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("DirectionalSprite:region_rect")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [Rect2(8, 7, 16, 16), Rect2(40, 7, 16, 16), Rect2(72, 7, 16, 16), Rect2(104, 7, 16, 16)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("DirectionalSprite:texture")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("1_4e8uw")]
-}
-
-[sub_resource type="Animation" id="Animation_im50r"]
-resource_name = "walk_side"
-loop_mode = 1
-step = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("DirectionalSprite:region_rect")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.50000006, 0.75000006),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [Rect2(8, 39, 16, 16), Rect2(40, 39, 16, 16), Rect2(72, 39, 16, 16), Rect2(104, 39, 16, 16)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("DirectionalSprite:texture")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("1_4e8uw")]
-}
-
-[sub_resource type="Animation" id="Animation_7dbn5"]
-resource_name = "walk_up"
-length = 1.000025
-loop_mode = 1
-step = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("DirectionalSprite:region_rect")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [Rect2(8, 71, 16, 16), Rect2(40, 71, 16, 16), Rect2(72, 71, 16, 16), Rect2(104, 71, 16, 16)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("DirectionalSprite:texture")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("1_4e8uw")]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_c3xxp"]
-_data = {
-&"RESET": SubResource("Animation_gfjak"),
-&"idle_down": SubResource("Animation_4kuee"),
-&"idle_side": SubResource("Animation_524rm"),
-&"idle_up": SubResource("Animation_tpg5x"),
-&"walk_down": SubResource("Animation_ocwgi"),
-&"walk_side": SubResource("Animation_im50r"),
-&"walk_up": SubResource("Animation_7dbn5")
-}
+[sub_resource type="Resource" id="Resource_b4i8k"]
+script = ExtResource("3_vghpn")
+idle_atlas = ExtResource("3_hkm00")
+walk_atlas = ExtResource("4_0xeai")
+hurt_atlas = ExtResource("4_dtnxb")
+metadata/_custom_type_script = "uid://bqujx3m7csxc8"
 
 [node name="DirectionalSprite" type="Sprite2D" unique_id=51658010]
 texture = ExtResource("3_hkm00")
 region_enabled = true
 region_rect = Rect2(8, 7, 16, 16)
 script = ExtResource("2_4e8uw")
+variants = Array[ExtResource("3_vghpn")]([SubResource("Resource_b4i8k")])
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1931148996]
-root_node = NodePath("../..")
-tree_root = SubResource("AnimationNodeStateMachine_1eyyu")
-anim_player = NodePath("AnimationPlayer")
+tree_root = ExtResource("3_b4i8k")
+advance_expression_base_node = NodePath("/root/@EditorNode@19513/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@CanvasItemEditor@10138/@VSplitContainer@9897/@HSplitContainer@9899/@HSplitContainer@9901/@Control@9902/@SubViewportContainer@9903/@SubViewport@9904/DirectionalSprite")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/dead = false
+parameters/conditions/hurt = false
 parameters/BaseMovement/Idle/blend_position = Vector2(0, 0)
 parameters/BaseMovement/Walk/blend_position = Vector2(0, 0)
+parameters/Death/blend_position = Vector2(0, 0)
+parameters/Hurt/blend_position = Vector2(0, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimationTree" unique_id=759335391]
-root_node = NodePath("../../..")
-libraries/ = SubResource("AnimationLibrary_c3xxp")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=759335391]
+libraries/ = ExtResource("6_vghpn")

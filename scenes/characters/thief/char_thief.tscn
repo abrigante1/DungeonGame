@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b5o73gghh38lb"]
+
+[ext_resource type="PackedScene" uid="uid://dxrpqw4andc5i" path="res://scenes/characters/thief/char_thief_sprite.tscn" id="1_g3afr"]
+
+[node name="Thief" type="Node2D" unique_id=1085831371]
+
+[node name="DirectionalSprite" parent="." unique_id=1566386645 instance=ExtResource("1_g3afr")]
