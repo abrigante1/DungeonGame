@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://np7je46iworh" path="res://assets/characters/skeleton/base/walk.png" id="5_esq8e"]
 [ext_resource type="Texture2D" uid="uid://fkdu3tmicwm5" path="res://assets/characters/skeleton/base/hurt.png" id="6_mmpys"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://dln05ly51th8i" path="res://scenes/characters/utility/anim-tree_directional_sprite.tres" id="7_udwf2"]
-[ext_resource type="AnimationLibrary" uid="uid://xmgirxy0rlyc" path="res://scenes/characters/thief/anim_thief.res" id="8_8qorn"]
+[ext_resource type="AnimationLibrary" uid="uid://nfh6y1c2l5g" path="res://scenes/characters/utility/anim_directional_sprite_ext.res" id="8_r4jk4"]
 
 [sub_resource type="Resource" id="Resource_w1inv"]
 script = ExtResource("3_wb7ix")
@@ -33,8 +33,8 @@ parameters/conditions/dead = false
 parameters/conditions/hurt = false
 parameters/BaseMovement/Idle/blend_position = Vector2(0, 0)
 parameters/BaseMovement/Walk/blend_position = Vector2(0, 0)
-parameters/Death/blend_position = Vector2(0, 0)
+parameters/Dead/blend_position = Vector2(0, 0)
 parameters/Hurt/blend_position = Vector2(0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1751379047]
-libraries/ = ExtResource("8_8qorn")
+libraries/ = ExtResource("8_r4jk4")

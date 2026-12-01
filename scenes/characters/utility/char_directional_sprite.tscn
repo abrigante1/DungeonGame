@@ -6,13 +6,15 @@
 [ext_resource type="Script" uid="uid://bqujx3m7csxc8" path="res://scenes/characters/utility/res_directional_sprite_variant_set.gd" id="3_vghpn"]
 [ext_resource type="Texture2D" uid="uid://bny2lv0yuyhbo" path="res://assets/characters/protoype/walk.png" id="4_0xeai"]
 [ext_resource type="Texture2D" uid="uid://dx85k43cy3rrn" path="res://assets/characters/protoype/hurt.png" id="4_dtnxb"]
-[ext_resource type="AnimationLibrary" uid="uid://xmgirxy0rlyc" path="res://scenes/characters/thief/anim_thief.res" id="6_vghpn"]
+[ext_resource type="Texture2D" uid="uid://cnhkis3uprf1e" path="res://assets/characters/protoype/death.png" id="4_qd7xg"]
+[ext_resource type="AnimationLibrary" uid="uid://4eu8qbcuetir" path="res://scenes/characters/utility/anim_directional_sprite.res" id="7_0xeai"]
 
 [sub_resource type="Resource" id="Resource_b4i8k"]
 script = ExtResource("3_vghpn")
 idle_atlas = ExtResource("3_hkm00")
 walk_atlas = ExtResource("4_0xeai")
 hurt_atlas = ExtResource("4_dtnxb")
+death_atlas = ExtResource("4_qd7xg")
 metadata/_custom_type_script = "uid://bqujx3m7csxc8"
 
 [node name="DirectionalSprite" type="Sprite2D" unique_id=51658010]
@@ -23,6 +25,7 @@ script = ExtResource("2_4e8uw")
 variants = Array[ExtResource("3_vghpn")]([SubResource("Resource_b4i8k")])
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1931148996]
+active = false
 tree_root = ExtResource("3_b4i8k")
 advance_expression_base_node = NodePath("/root/@EditorNode@19513/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@CanvasItemEditor@10138/@VSplitContainer@9897/@HSplitContainer@9899/@HSplitContainer@9901/@Control@9902/@SubViewportContainer@9903/@SubViewport@9904/DirectionalSprite")
 anim_player = NodePath("../AnimationPlayer")
@@ -34,4 +37,4 @@ parameters/Death/blend_position = Vector2(0, 0)
 parameters/Hurt/blend_position = Vector2(0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=759335391]
-libraries/ = ExtResource("6_vghpn")
+libraries/ = ExtResource("7_0xeai")

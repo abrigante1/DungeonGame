@@ -28,8 +28,10 @@ var _dead_condition: String = "parameters/conditions/dead";
 var _idle_blend_position: String = "parameters/BaseMovement/Idle/blend_position";
 var _walk_blend_position: String = "parameters/BaseMovement/Walk/blend_position";
 var _hurt_blend_position: String = "parameters/Hurt/blend_position";
+var _dead_blend_position: String = "parameters/Dead/blend_position";
 
 func _ready() -> void:
+	animation_tree.active = true;
 	animation_tree.advance_expression_base_node = self.get_path();
 	if randomize_variants:
 		active_variant = randi_range(0, variants.size() - 1);
@@ -39,6 +41,9 @@ func _physics_process(_delta: float) -> void:
 	if not Engine.is_editor_hint():
 		_hurt = Input.is_action_just_released("force_hurt");
 		animation_tree.set(_hurt_condition, _hurt);
+		
+		_dead = Input.is_action_just_pressed("force_death");
+		animation_tree.set(_dead_condition, _dead);
 	
 func _set_active_variant(value: int) -> void:
 	active_variant = clamp(value, 0, variants.size());
@@ -73,3 +78,5 @@ func _set_input_velocity(value: Vector2) -> void:
 	animation_tree.set(_idle_blend_position, _last_facing_direction);
 	animation_tree.set(_walk_blend_position, _last_facing_direction);
 	animation_tree.set(_hurt_blend_position, _last_facing_direction);
+	animation_tree.set(_dead_blend_position, _last_facing_direction);
+	

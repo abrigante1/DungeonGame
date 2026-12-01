@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://wa86c8dy4td6"]
 
 [ext_resource type="Script" uid="uid://cno2c4ln6gy7j" path="res://scenes/characters/player/player.gd" id="1_gfjak"]
-[ext_resource type="PackedScene" uid="uid://bxjuw8gjneaen" path="res://scenes/characters/skeleton/base/char_skeleton_base_sprite.tscn" id="2_hss88"]
-[ext_resource type="PackedScene" uid="uid://dxrpqw4andc5i" path="res://scenes/characters/thief/char_thief_sprite.tscn" id="2_qd3e3"]
-[ext_resource type="PackedScene" uid="uid://4ira2a0oo7hm" path="res://scenes/characters/utility/char_directional_sprite.tscn" id="2_t61fv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1eyyu"]
 size = Vector2(16, 16)
@@ -16,14 +13,6 @@ size = Vector2(16, 16)
 
 [node name="Player" type="CharacterBody2D" unique_id=216847404]
 script = ExtResource("1_gfjak")
-
-[node name="ThiefSprite" parent="." unique_id=135012845 instance=ExtResource("2_hss88")]
-
-[node name="ThiefSprite_" parent="." unique_id=1566386645 instance=ExtResource("2_qd3e3")]
-visible = false
-randomize_variants = true
-
-[node name="PrototypeSprite" parent="." unique_id=51658010 instance=ExtResource("2_t61fv")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=101871282]
 visible = false
