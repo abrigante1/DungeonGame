@@ -4,8 +4,6 @@ extends Sprite2D
 
 enum ActiveAtlas { IDLE, WALK, HURT, DEATH };
 
-@onready var animation_tree: AnimationTree = $AnimationTree
-
 @export var variants: Array[DirectionalSpriteVariantSet];
 @export var randomize_variants: bool = false;
 @export var active_variant: int = 0:
@@ -29,6 +27,8 @@ var _idle_blend_position: String = "parameters/BaseMovement/Idle/blend_position"
 var _walk_blend_position: String = "parameters/BaseMovement/Walk/blend_position";
 var _hurt_blend_position: String = "parameters/Hurt/blend_position";
 var _dead_blend_position: String = "parameters/Dead/blend_position";
+
+@onready var animation_tree: AnimationTree = $AnimationTree
 
 func _ready() -> void:
 	animation_tree.active = true;
