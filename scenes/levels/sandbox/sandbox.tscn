@@ -794,4 +794,3 @@ tile_set = SubResource("TileSet_1eyyu")
 zoom = Vector2(4, 4)
 
 [node name="Player" parent="." unique_id=216847404 instance=ExtResource("1_espmd")]
-use_thief = true

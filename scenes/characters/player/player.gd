@@ -13,4 +13,4 @@ func _physics_process(delta: float) -> void:
 		move_and_slide();
 	
 	# Update Sprite
-	player_sprite.input_velocity = velocity;
+	player_sprite.input_direction = velocity.normalized();
