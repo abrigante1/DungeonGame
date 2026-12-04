@@ -2,6 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://bxjuw8gjneaen" path="res://scenes/characters/skeleton/base/char_skeleton_base_sprite.tscn" id="1_xr4c5"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xr4c5"]
+size = Vector2(11, 14)
+
 [node name="SkeletonBase" type="Sprite2D" unique_id=288140690]
 
 [node name="DirectionalSprite" parent="." unique_id=135012845 instance=ExtResource("1_xr4c5")]
+
+[node name="Area2D" type="Area2D" parent="DirectionalSprite" unique_id=1570414386]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DirectionalSprite/Area2D" unique_id=1033451564]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_xr4c5")
+
+[connection signal="area_entered" from="DirectionalSprite/Area2D" to="DirectionalSprite" method="_on_area_2d_area_entered"]
