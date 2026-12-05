@@ -2,22 +2,42 @@
 
 [ext_resource type="Script" uid="uid://dvjaifl0wlvd" path="res://scenes/characters/skeleton/base/skeleton_base.gd" id="1_lkgrm"]
 [ext_resource type="PackedScene" uid="uid://bxjuw8gjneaen" path="res://scenes/characters/skeleton/base/skeleton_base_sprite.tscn" id="1_xr4c5"]
+[ext_resource type="Script" uid="uid://bg4pjbrebr3qb" path="res://scripts/resources/Stats.gd" id="2_t43ti"]
+[ext_resource type="Script" uid="uid://b0oj45ht3ce6s" path="res://scripts/shared/hitbox_2d.gd" id="4_1nnr7"]
+
+[sub_resource type="Resource" id="Resource_lkgrm"]
+resource_local_to_scene = true
+script = ExtResource("2_t43ti")
+metadata/_custom_type_script = "uid://bg4pjbrebr3qb"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_42l6k"]
+size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xr4c5"]
 size = Vector2(16, 16)
 
 [node name="SkeletonBase" type="CharacterBody2D" unique_id=1454665636]
+collision_layer = 1073741824
 script = ExtResource("1_lkgrm")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1613319668]
-visible = false
-shape = SubResource("RectangleShape2D_42l6k")
+stats = SubResource("Resource_lkgrm")
 
 [node name="DirectionalSprite" parent="." unique_id=135012845 instance=ExtResource("1_xr4c5")]
 
-[node name="Area2D" type="Area2D" parent="DirectionalSprite" unique_id=1570414386]
+[node name="AnimationTree" parent="DirectionalSprite" index="0" unique_id=1453862441]
+active = true
+advance_expression_base_node = NodePath("/root/@EditorNode@19513/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@CanvasItemEditor@10138/@VSplitContainer@9897/@HSplitContainer@9899/@HSplitContainer@9901/@Control@9902/@SubViewportContainer@9903/@SubViewport@9904/SkeletonBase/DirectionalSprite")
+parameters/conditions/!dead = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DirectionalSprite/Area2D" unique_id=1033451564]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1613319668]
+shape = SubResource("RectangleShape2D_42l6k")
+
+[node name="Hitbox2D" type="Area2D" parent="." unique_id=1570414386]
+script = ExtResource("4_1nnr7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox2D" unique_id=1033451564]
+visible = false
+position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_xr4c5")
+debug_color = Color(0.8806042, 0, 0.08340355, 0.41960785)
+
+[editable path="DirectionalSprite"]

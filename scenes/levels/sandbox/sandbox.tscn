@@ -2,7 +2,28 @@
 
 [ext_resource type="PackedScene" uid="uid://kv6y7cx38oer" path="res://scenes/levels/sandbox/test_level.tscn" id="1_de53b"]
 [ext_resource type="PackedScene" uid="uid://wa86c8dy4td6" path="res://scenes/characters/player/player.tscn" id="1_espmd"]
+[ext_resource type="Script" uid="uid://bg4pjbrebr3qb" path="res://scripts/resources/Stats.gd" id="3_1qtr1"]
 [ext_resource type="PackedScene" uid="uid://b2783rby4dfte" path="res://scenes/characters/skeleton/base/skeleton_base.tscn" id="3_de53b"]
+
+[sub_resource type="Resource" id="Resource_1qtr1"]
+resource_local_to_scene = true
+script = ExtResource("3_1qtr1")
+metadata/_custom_type_script = "uid://bg4pjbrebr3qb"
+
+[sub_resource type="Resource" id="Resource_3p4x5"]
+resource_local_to_scene = true
+script = ExtResource("3_1qtr1")
+metadata/_custom_type_script = "uid://bg4pjbrebr3qb"
+
+[sub_resource type="Resource" id="Resource_caqlm"]
+resource_local_to_scene = true
+script = ExtResource("3_1qtr1")
+metadata/_custom_type_script = "uid://bg4pjbrebr3qb"
+
+[sub_resource type="Resource" id="Resource_hf2it"]
+resource_local_to_scene = true
+script = ExtResource("3_1qtr1")
+metadata/_custom_type_script = "uid://bg4pjbrebr3qb"
 
 [node name="Sandbox" type="Node2D" unique_id=1696550558]
 
@@ -10,19 +31,23 @@
 
 [node name="SkeletonBase" parent="." unique_id=288140690 instance=ExtResource("3_de53b")]
 position = Vector2(-120, 48)
+stats = SubResource("Resource_1qtr1")
 
 [node name="SkeletonBase2" parent="." unique_id=1758131833 instance=ExtResource("3_de53b")]
 position = Vector2(72, -16)
 rotation = 3.1415927
 scale = Vector2(1, -1)
+stats = SubResource("Resource_3p4x5")
 
 [node name="SkeletonBase3" parent="." unique_id=881322845 instance=ExtResource("3_de53b")]
 position = Vector2(-56, -8)
+stats = SubResource("Resource_caqlm")
 
 [node name="SkeletonBase4" parent="." unique_id=2066073524 instance=ExtResource("3_de53b")]
 position = Vector2(144, 0)
 rotation = -3.1415925
 scale = Vector2(1, -1)
+stats = SubResource("Resource_hf2it")
 
 [node name="Player" parent="." unique_id=216847404 instance=ExtResource("1_espmd")]
 

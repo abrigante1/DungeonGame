@@ -17,7 +17,7 @@ hurt_atlas = ExtResource("5_l21vj")
 death_atlas = ExtResource("4_fnayh")
 metadata/_custom_type_script = "uid://bqujx3m7csxc8"
 
-[node name="DirectionalSprite" type="Sprite2D" unique_id=135012845]
+[node name="DirectionalSprite" type="Sprite2D" unique_id=993953408]
 texture = ExtResource("1_0uhu7")
 region_enabled = true
 region_rect = Rect2(8, 7, 16, 16)
@@ -26,6 +26,7 @@ variants = Array[ExtResource("3_0uhu7")]([SubResource("Resource_w1inv")])
 metadata/_custom_type_script = "uid://dmgfyxvlibnvb"
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1453862441]
+active = false
 tree_root = ExtResource("7_1ra58")
 advance_expression_base_node = NodePath("/root/@EditorNode@19513/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@CanvasItemEditor@10138/@VSplitContainer@9897/@HSplitContainer@9899/@HSplitContainer@9901/@Control@9902/@SubViewportContainer@9903/@SubViewport@9904/DirectionalSprite")
 anim_player = NodePath("../AnimationPlayer")

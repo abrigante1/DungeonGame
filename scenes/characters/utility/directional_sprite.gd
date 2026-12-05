@@ -40,12 +40,12 @@ func _ready() -> void:
 # DEBUG!!
 func _physics_process(_delta: float) -> void:
 	if not Engine.is_editor_hint():
-		_hurt = Input.is_action_just_released("force_hurt") or _force_hurt;
-		animation_tree.set(_hurt_condition, _hurt);
-		_force_hurt = false;
+		var force_hurt: bool = Input.is_action_just_released("force_hurt"); 
+		animation_tree.set(_hurt_condition, _hurt or force_hurt);
+		_hurt = false;
 		
-		_dead = Input.is_action_just_pressed("force_death");
-		animation_tree.set(_dead_condition, _dead);
+		var force_dead: bool = Input.is_action_just_pressed("force_death");
+		animation_tree.set(_dead_condition, _dead or force_dead);
 	
 func _set_active_variant(value: int) -> void:
 	active_variant = clamp(value, 0, variants.size());
@@ -81,7 +81,3 @@ func _set_input_velocity(value: Vector2) -> void:
 	animation_tree.set(_walk_blend_position, _last_facing_direction);
 	animation_tree.set(_hurt_blend_position, _last_facing_direction);
 	animation_tree.set(_dead_blend_position, _last_facing_direction);
-
-func _on_area_2d_area_entered(area: Area2D) -> void:
-	_force_hurt = true;	
-	pass # Replace with function body.

@@ -36,13 +36,13 @@ func _recalculate_stats() -> void:
 # ----- Setters
 	
 func _set_max_health(new_max_health: int) -> void:	
-	max_health = clamp(max_health, 0, new_max_health);
-	health = clamp(health, 0, max_health);
+	max_health = maxi(0, new_max_health);
+	health = clampi(health, 0, max_health);
 		
 func _set_health(new_health: int) -> void:
 	if health != new_health:
 		var prev_health: int = health;
-		health = clamp(health, 0, max_health);
+		health = clampi(new_health, 0, max_health);
 		health_changed.emit(prev_health, health, max_health);
 			
 	

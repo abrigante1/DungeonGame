@@ -87,6 +87,12 @@ attack_2={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Environment"
+2d_physics/layer_31="Enemy"
+2d_physics/layer_32="Player"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

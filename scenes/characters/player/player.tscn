@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://cjofghc8t7ugs" path="res://assets/characters/player/variant-black/asha_black_hurt_32x32.png" id="4_3xnwo"]
 [ext_resource type="Texture2D" uid="uid://bb385mbq375ub" path="res://assets/characters/player/variant-black/asha_black_run_32x32.png" id="6_djydg"]
 [ext_resource type="Texture2D" uid="uid://bu1esi0i5ec10" path="res://assets/characters/player/variant-black/asha_black_walk_32x32.png" id="7_bsn6e"]
+[ext_resource type="Script" uid="uid://qwlch5pxr8gp" path="res://scripts/shared/hurtbox_2d.gd" id="12_blysn"]
+[ext_resource type="Script" uid="uid://b0oj45ht3ce6s" path="res://scripts/shared/hitbox_2d.gd" id="12_bsn6e"]
 
 [sub_resource type="Resource" id="Resource_3xnwo"]
 script = ExtResource("2_djydg")
@@ -3335,16 +3337,22 @@ libraries/ = SubResource("AnimationLibrary_nt8su")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=101871282]
 shape = SubResource("RectangleShape2D_1eyyu")
 
-[node name="Hurtbox2D" type="Area2D" parent="." unique_id=1888860707]
+[node name="Hurtbox2D" type="Area2D" parent="." unique_id=569953188]
 visible = false
+collision_mask = 1073741824
 monitoring = false
 monitorable = false
+script = ExtResource("12_blysn")
+metadata/_custom_type_script = "uid://qwlch5pxr8gp"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hurtbox2D" unique_id=539477408]
 polygon = PackedVector2Array(-17, 9, -17, -13, -7, -13, -7, 9, 5, 9, 5, 20, -7, 20)
 
-[node name="Hitbox2D" type="Area2D" parent="." unique_id=932697202]
+[node name="Hitbox2D" type="Area2D" parent="." unique_id=1592669601]
 visible = false
+collision_layer = 2147483648
+script = ExtResource("12_bsn6e")
+metadata/_custom_type_script = "uid://b0oj45ht3ce6s"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox2D" unique_id=742316881]
 shape = SubResource("RectangleShape2D_v42im")
