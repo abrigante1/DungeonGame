@@ -9,21 +9,22 @@
 [node name="TestLevel" parent="." unique_id=1813918743 instance=ExtResource("1_de53b")]
 
 [node name="SkeletonBase" parent="." unique_id=288140690 instance=ExtResource("3_de53b")]
-position = Vector2(80, -88)
-scale = Vector2(-1, 1)
+position = Vector2(-120, 48)
 
 [node name="SkeletonBase2" parent="." unique_id=1758131833 instance=ExtResource("3_de53b")]
-position = Vector2(80, -56)
+position = Vector2(72, -16)
 rotation = 3.1415927
 scale = Vector2(1, -1)
 
 [node name="SkeletonBase3" parent="." unique_id=881322845 instance=ExtResource("3_de53b")]
-position = Vector2(80, -24)
-rotation = 3.1415927
+position = Vector2(-56, -8)
+
+[node name="SkeletonBase4" parent="." unique_id=2066073524 instance=ExtResource("3_de53b")]
+position = Vector2(144, 0)
+rotation = -3.1415925
 scale = Vector2(1, -1)
 
 [node name="Player" parent="." unique_id=216847404 instance=ExtResource("1_espmd")]
-position = Vector2(0, -65)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1335108613]
-zoom = Vector2(4, 4)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1335108613]
+zoom = Vector2(3.75, 3.75)
