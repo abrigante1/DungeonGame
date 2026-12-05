@@ -2,14 +2,19 @@
 
 [ext_resource type="Script" uid="uid://cno2c4ln6gy7j" path="res://scenes/characters/player/player.gd" id="1_gfjak"]
 [ext_resource type="Texture2D" uid="uid://blogsppayjfp0" path="res://assets/characters/player/variant-black/combat/asha_black_attack_1_48x48.png" id="2_3xnwo"]
+[ext_resource type="Script" uid="uid://bg4pjbrebr3qb" path="res://scripts/resources/Stats.gd" id="2_djydg"]
 [ext_resource type="Texture2D" uid="uid://t02amexo4an4" path="res://assets/characters/player/variant-black/asha_black_idle_32x32.png" id="2_t61fv"]
 [ext_resource type="Texture2D" uid="uid://bnsln75tv21e7" path="res://assets/characters/player/variant-black/asha_black_death_32x32.png" id="2_xuses"]
 [ext_resource type="Texture2D" uid="uid://cklbv6fj2jw04" path="res://assets/characters/player/variant-black/asha_black_falling_32x32.png" id="3_42irl"]
-[ext_resource type="Script" uid="uid://bfmoe5nef5byo" path="res://scenes/characters/player/char_player_sprite.gd" id="3_686vu"]
+[ext_resource type="Script" uid="uid://bfmoe5nef5byo" path="res://scenes/characters/player/player_sprite.gd" id="3_686vu"]
 [ext_resource type="Texture2D" uid="uid://bavvy68gm565q" path="res://assets/characters/player/variant-black/combat/asha_black_attack_2_48x48.png" id="3_djydg"]
 [ext_resource type="Texture2D" uid="uid://cjofghc8t7ugs" path="res://assets/characters/player/variant-black/asha_black_hurt_32x32.png" id="4_3xnwo"]
 [ext_resource type="Texture2D" uid="uid://bb385mbq375ub" path="res://assets/characters/player/variant-black/asha_black_run_32x32.png" id="6_djydg"]
 [ext_resource type="Texture2D" uid="uid://bu1esi0i5ec10" path="res://assets/characters/player/variant-black/asha_black_walk_32x32.png" id="7_bsn6e"]
+
+[sub_resource type="Resource" id="Resource_3xnwo"]
+script = ExtResource("2_djydg")
+metadata/_custom_type_script = "uid://bg4pjbrebr3qb"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bsn6e"]
 atlas = ExtResource("2_3xnwo")
@@ -3299,6 +3304,7 @@ size = Vector2(16, 16)
 
 [node name="Player" type="CharacterBody2D" unique_id=216847404]
 script = ExtResource("1_gfjak")
+stats = SubResource("Resource_3xnwo")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=443789471]
 rotation = 0.0060841287
@@ -3327,7 +3333,6 @@ parameters/Hurt/blend_position = Vector2(0, 0)
 libraries/ = SubResource("AnimationLibrary_nt8su")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=101871282]
-visible = false
 shape = SubResource("RectangleShape2D_1eyyu")
 
 [node name="Hurtbox2D" type="Area2D" parent="." unique_id=1888860707]

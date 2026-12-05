@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dxrpqw4andc5i"]
 
 [ext_resource type="Texture2D" uid="uid://dui20sthrysdu" path="res://assets/characters/human_thief/variant-2/idle.png" id="1_erum1"]
-[ext_resource type="Script" uid="uid://dmgfyxvlibnvb" path="res://scenes/characters/utility/char_directional_sprite.gd" id="2_blkm8"]
-[ext_resource type="Script" uid="uid://bqujx3m7csxc8" path="res://scenes/characters/utility/res_directional_sprite_variant_set.gd" id="3_2x8vi"]
+[ext_resource type="Script" uid="uid://dmgfyxvlibnvb" path="res://scenes/characters/utility/directional_sprite.gd" id="2_blkm8"]
+[ext_resource type="Script" uid="uid://bqujx3m7csxc8" path="res://scenes/characters/utility/directional_sprite_variant_set.gd" id="3_2x8vi"]
 [ext_resource type="Texture2D" uid="uid://vc8c8cnh6kcw" path="res://assets/characters/human_thief/variant-1/idle.png" id="3_blkm8"]
 [ext_resource type="Texture2D" uid="uid://da1ijhohc6612" path="res://assets/characters/human_thief/variant-1/walk.png" id="4_2x8vi"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://dln05ly51th8i" path="res://scenes/characters/utility/anim-tree_directional_sprite.tres" id="4_45y5i"]

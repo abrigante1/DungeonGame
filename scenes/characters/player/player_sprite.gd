@@ -96,13 +96,13 @@ func _update_animation() -> void:
 		animation_tree
 	);
 	
-	var attack_1 = Input.is_action_just_pressed("attack_1"); 
+	var attack_1: bool = Input.is_action_just_pressed("attack_1"); 
 	_attack_1_condition.apply_and_update_condition(
 		attack_1, 
 		animation_tree
 	);
 	
-	var attack_2 = Input.is_action_just_pressed("attack_2");
+	var attack_2: bool = Input.is_action_just_pressed("attack_2");
 	_attack_2_condition.apply_and_update_condition(
 		attack_2, 
 		animation_tree

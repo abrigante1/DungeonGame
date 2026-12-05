@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://kv6y7cx38oer" path="res://scenes/levels/sandbox/test_level.tscn" id="1_de53b"]
 [ext_resource type="PackedScene" uid="uid://wa86c8dy4td6" path="res://scenes/characters/player/player.tscn" id="1_espmd"]
-[ext_resource type="PackedScene" uid="uid://b2783rby4dfte" path="res://scenes/characters/skeleton/base/char_skeleton_base.tscn" id="3_de53b"]
+[ext_resource type="PackedScene" uid="uid://b2783rby4dfte" path="res://scenes/characters/skeleton/base/skeleton_base.tscn" id="3_de53b"]
 
 [node name="Sandbox" type="Node2D" unique_id=1696550558]
 

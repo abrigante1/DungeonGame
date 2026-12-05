@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://4ira2a0oo7hm"]
 
-[ext_resource type="Script" uid="uid://dmgfyxvlibnvb" path="res://scenes/characters/utility/char_directional_sprite.gd" id="2_4e8uw"]
+[ext_resource type="Script" uid="uid://dmgfyxvlibnvb" path="res://scenes/characters/utility/directional_sprite.gd" id="2_4e8uw"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://dln05ly51th8i" path="res://scenes/characters/utility/anim-tree_directional_sprite.tres" id="3_b4i8k"]
 [ext_resource type="Texture2D" uid="uid://dgigiho3jataw" path="res://assets/characters/protoype/idle.png" id="3_hkm00"]
-[ext_resource type="Script" uid="uid://bqujx3m7csxc8" path="res://scenes/characters/utility/res_directional_sprite_variant_set.gd" id="3_vghpn"]
+[ext_resource type="Script" uid="uid://bqujx3m7csxc8" path="res://scenes/characters/utility/directional_sprite_variant_set.gd" id="3_vghpn"]
 [ext_resource type="Texture2D" uid="uid://bny2lv0yuyhbo" path="res://assets/characters/protoype/walk.png" id="4_0xeai"]
 [ext_resource type="Texture2D" uid="uid://dx85k43cy3rrn" path="res://assets/characters/protoype/hurt.png" id="4_dtnxb"]
 [ext_resource type="Texture2D" uid="uid://cnhkis3uprf1e" path="res://assets/characters/protoype/death.png" id="4_qd7xg"]

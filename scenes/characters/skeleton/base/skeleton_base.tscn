@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b2783rby4dfte"]
+
+[ext_resource type="Script" uid="uid://dvjaifl0wlvd" path="res://scenes/characters/skeleton/base/skeleton_base.gd" id="1_lkgrm"]
+[ext_resource type="PackedScene" uid="uid://bxjuw8gjneaen" path="res://scenes/characters/skeleton/base/skeleton_base_sprite.tscn" id="1_xr4c5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_42l6k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xr4c5"]
+size = Vector2(16, 16)
+
+[node name="SkeletonBase" type="CharacterBody2D" unique_id=1454665636]
+script = ExtResource("1_lkgrm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1613319668]
+visible = false
+shape = SubResource("RectangleShape2D_42l6k")
+
+[node name="DirectionalSprite" parent="." unique_id=135012845 instance=ExtResource("1_xr4c5")]
+
+[node name="Area2D" type="Area2D" parent="DirectionalSprite" unique_id=1570414386]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DirectionalSprite/Area2D" unique_id=1033451564]
+shape = SubResource("RectangleShape2D_xr4c5")
