@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dvjaifl0wlvd" path="res://scenes/characters/skeleton/base/skeleton_base.gd" id="1_lkgrm"]
 [ext_resource type="PackedScene" uid="uid://bxjuw8gjneaen" path="res://scenes/characters/skeleton/base/skeleton_base_sprite.tscn" id="1_xr4c5"]
 [ext_resource type="Script" uid="uid://bg4pjbrebr3qb" path="res://scripts/resources/Stats.gd" id="2_t43ti"]
-[ext_resource type="Script" uid="uid://qwlch5pxr8gp" path="res://scripts/shared/hurtbox_2d.gd" id="4_1nnr7"]
+[ext_resource type="Script" uid="uid://qwlch5pxr8gp" path="res://scripts/nodes/hurtbox_2d.gd" id="4_1nnr7"]
 
 [sub_resource type="Resource" id="Resource_lkgrm"]
 resource_local_to_scene = true
@@ -17,6 +17,7 @@ size = Vector2(16, 16)
 size = Vector2(16, 16)
 
 [node name="SkeletonBase" type="CharacterBody2D" unique_id=1454665636]
+y_sort_enabled = true
 collision_layer = 1073741824
 script = ExtResource("1_lkgrm")
 stats = SubResource("Resource_lkgrm")
@@ -29,7 +30,7 @@ advance_expression_base_node = NodePath("/root/@EditorNode@19513/@Panel@14/@VBox
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1613319668]
 shape = SubResource("RectangleShape2D_42l6k")
 
-[node name="Hurtbox2D" type="Area2D" parent="." unique_id=1694106181]
+[node name="Hurtbox2D" type="Area2D" parent="." unique_id=1523404808]
 collision_layer = 1073741824
 collision_mask = 0
 script = ExtResource("4_1nnr7")

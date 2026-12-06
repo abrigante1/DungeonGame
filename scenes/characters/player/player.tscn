@@ -3309,6 +3309,7 @@ script = ExtResource("1_gfjak")
 stats = SubResource("Resource_3xnwo")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=443789471]
+y_sort_enabled = true
 rotation = 0.0060841287
 scale = Vector2(0.99999994, 0.99999994)
 sprite_frames = SubResource("SpriteFrames_1eyyu")
@@ -3338,7 +3339,7 @@ libraries/ = SubResource("AnimationLibrary_nt8su")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=101871282]
 shape = SubResource("RectangleShape2D_1eyyu")
 
-[node name="Hitbox2D" type="Area2D" parent="." unique_id=1584628675]
+[node name="Hitbox2D" type="Area2D" parent="." unique_id=1728810619]
 visible = false
 collision_layer = 2147483648
 collision_mask = 1073741824
@@ -3350,7 +3351,7 @@ metadata/_custom_type_script = "uid://b0oj45ht3ce6s"
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hitbox2D" unique_id=539477408]
 polygon = PackedVector2Array(-17, 9, -17, -13, -7, -13, -7, 9, 5, 9, 5, 20, -7, 20)
 
-[node name="Hurtbox2D" type="Area2D" parent="." unique_id=1376489843]
+[node name="Hurtbox2D" type="Area2D" parent="." unique_id=55424718]
 visible = false
 collision_layer = 2147483648
 collision_mask = 0
