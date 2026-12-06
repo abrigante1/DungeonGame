@@ -4,6 +4,11 @@ extends CharacterBody2D
 @export var stats: Stats;
 
 @onready var player_sprite: PlayerSprite = $PlayerSprite
+@onready var hitbox2d: Hitbox2D = $Hitbox2D;
+@onready var hurtbox2d: Hurtbox2D = $Hurtbox2D;
+
+func _ready() -> void:
+	StatsContainer.setup(self, stats, hitbox2d, hurtbox2d);
 
 func _physics_process(delta: float) -> void:
 	# Move

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dvjaifl0wlvd" path="res://scenes/characters/skeleton/base/skeleton_base.gd" id="1_lkgrm"]
 [ext_resource type="PackedScene" uid="uid://bxjuw8gjneaen" path="res://scenes/characters/skeleton/base/skeleton_base_sprite.tscn" id="1_xr4c5"]
 [ext_resource type="Script" uid="uid://bg4pjbrebr3qb" path="res://scripts/resources/Stats.gd" id="2_t43ti"]
-[ext_resource type="Script" uid="uid://b0oj45ht3ce6s" path="res://scripts/shared/hitbox_2d.gd" id="4_1nnr7"]
+[ext_resource type="Script" uid="uid://qwlch5pxr8gp" path="res://scripts/shared/hurtbox_2d.gd" id="4_1nnr7"]
 
 [sub_resource type="Resource" id="Resource_lkgrm"]
 resource_local_to_scene = true
@@ -29,10 +29,13 @@ advance_expression_base_node = NodePath("/root/@EditorNode@19513/@Panel@14/@VBox
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1613319668]
 shape = SubResource("RectangleShape2D_42l6k")
 
-[node name="Hitbox2D" type="Area2D" parent="." unique_id=1570414386]
+[node name="Hurtbox2D" type="Area2D" parent="." unique_id=1694106181]
+collision_layer = 1073741824
+collision_mask = 0
 script = ExtResource("4_1nnr7")
+metadata/_custom_type_script = "uid://qwlch5pxr8gp"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox2D" unique_id=1033451564]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox2D" unique_id=1033451564]
 visible = false
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_xr4c5")
