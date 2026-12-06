@@ -135,10 +135,6 @@ advance_mode = 2
 advance_mode = 2
 advance_condition = &"hurt"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kf3ru"]
-advance_mode = 2
-advance_condition = &"dead"
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cv4kw"]
 advance_mode = 2
 
@@ -148,17 +144,19 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8521d"]
 switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kf3ru"]
 advance_mode = 2
-advance_condition = &"!dead"
+advance_condition = &"dead"
 
 [resource]
 states/BaseMovement/node = SubResource("AnimationNodeStateMachine_y1n14")
 states/BaseMovement/position = Vector2(321, 83.603584)
 states/Dead/node = SubResource("AnimationNodeBlendSpace2D_8521d")
-states/Dead/position = Vector2(552.49207, 208.66669)
+states/Dead/position = Vector2(552.863, 209.33336)
 states/End/position = Vector2(795.3333, 84.229515)
 states/Hurt/node = SubResource("AnimationNodeBlendSpace2D_4w47k")
 states/Hurt/position = Vector2(553.04846, -45.333336)
 states/Start/position = Vector2(38.000015, 85.00077)
-transitions = ["Start", "BaseMovement", SubResource("AnimationNodeStateMachineTransition_6f8kr"), "BaseMovement", "Hurt", SubResource("AnimationNodeStateMachineTransition_b6f36"), "BaseMovement", "Dead", SubResource("AnimationNodeStateMachineTransition_kf3ru"), "Hurt", "Dead", SubResource("AnimationNodeStateMachineTransition_cv4kw"), "Hurt", "BaseMovement", SubResource("AnimationNodeStateMachineTransition_jvryk"), "Dead", "BaseMovement", SubResource("AnimationNodeStateMachineTransition_8521d")]
-graph_offset = Vector2(-217.58463, -53)
+transitions = ["Start", "BaseMovement", SubResource("AnimationNodeStateMachineTransition_6f8kr"), "BaseMovement", "Hurt", SubResource("AnimationNodeStateMachineTransition_b6f36"), "Hurt", "Dead", SubResource("AnimationNodeStateMachineTransition_cv4kw"), "Hurt", "BaseMovement", SubResource("AnimationNodeStateMachineTransition_jvryk"), "Dead", "BaseMovement", SubResource("AnimationNodeStateMachineTransition_8521d"), "BaseMovement", "Dead", SubResource("AnimationNodeStateMachineTransition_kf3ru")]
+graph_offset = Vector2(-233.58463, -158)

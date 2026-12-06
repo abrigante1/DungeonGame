@@ -12,14 +12,10 @@ func _ready() -> void:
 	
 	
 func _on_health_changed(_prev_health: int, health: int, _max_health: int):
-	_directional_sprite._hurt = true;
-	if health == 0:
-		_directional_sprite._dead = true;
-		# _directional_sprite.animation_tree.animation_finished.connect(
-		# func(anim_name: StringName):
-		# 		if anim_name.begins_with("dead_"):
-		# 			queue_free();
-		# );
+	if health < _prev_health:
+		_directional_sprite._hurt = true;
+		if health == 0:
+			_directional_sprite._dead = true;
 		
 func _on_area_entered(area: Area2D):
 	if area is Hurtbox2D:

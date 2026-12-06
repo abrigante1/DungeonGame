@@ -18,7 +18,6 @@ var input_velocity: Vector2:
 var _last_facing_direction: Vector2 = Vector2(0, 1);
 
 var _hurt: bool = false;
-var _force_hurt: bool = false;
 var _hurt_condition: String = "parameters/conditions/hurt";
 
 var _dead: bool = false;
@@ -40,7 +39,7 @@ func _ready() -> void:
 # DEBUG!!
 func _physics_process(_delta: float) -> void:
 	if not Engine.is_editor_hint():
-		var force_hurt: bool = Input.is_action_just_released("force_hurt"); 
+		var force_hurt: bool = Input.is_action_just_pressed("force_hurt"); 
 		animation_tree.set(_hurt_condition, _hurt or force_hurt);
 		_hurt = false;
 		
