@@ -50,8 +50,6 @@ var _attack_1_blend_position: String = "parameters/Attacking/Attack_1/blend_posi
 var _attack_2_blend_position: String = "parameters/Attacking/Attack_2/blend_position";
 
 # ----- Sprite State
-@export var can_interrupt: bool = false;
-
 var _last_facing_direction: Vector2 = Vector2(0, 1);
 var _playback_control: AnimationNodeStateMachinePlayback;
 
@@ -90,6 +88,10 @@ func _physics_process(_delta: float) -> void:
 	
 # ----- Public Utility
 
+## Returns the time elapsed in the current animation
+func get_elapsed_time() -> float:
+	return _playback_control.get_current_play_position();
+
 func repeat() -> void:
 	_playback_control.start(_playback_control.get_current_node());
 	
@@ -110,20 +112,21 @@ func _update_animation() -> void:
 		Input.is_action_just_pressed("force_fall"), 
 		animation_tree
 	);
-	
+
 	_attacking_condition.update_and_apply_condition(
-		attack_1 or attack_2,
-		animation_tree
+			attack_1 or attack_2,
+			animation_tree
 	);
-	
-	_attack_1_condition.apply_and_update_condition(
+
+	_attack_1_condition.update_and_apply_condition(
 		attack_1, 
 		animation_tree
 	);
 	
-	_attack_2_condition.apply_and_update_condition(
+	_attack_2_condition.update_and_apply_condition(
 		attack_2, 
 		animation_tree
 	);
+
 
 

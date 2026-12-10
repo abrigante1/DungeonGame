@@ -22,8 +22,6 @@ func physics_process(_delta: float) -> void:
 	if player.velocity != Vector2.ZERO:
 		player.move_and_slide();
 
-
-	
 	return
 
 func unhandled_input(_event: InputEvent) -> void:

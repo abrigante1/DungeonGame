@@ -19,7 +19,6 @@ func _ready() -> void:
 	
 	
 func _physics_process(delta: float) -> void:
-
 	# Update Sprite
 	player_sprite.input_direction = velocity.normalized();
 
