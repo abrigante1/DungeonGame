@@ -17,7 +17,6 @@ size = Vector2(16, 16)
 size = Vector2(16, 16)
 
 [node name="SkeletonBase" type="CharacterBody2D" unique_id=1454665636]
-y_sort_enabled = true
 collision_layer = 1073741824
 script = ExtResource("1_lkgrm")
 stats = SubResource("Resource_lkgrm")

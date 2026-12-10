@@ -10,22 +10,21 @@
 		{
 			"uuid": "4c415343-0c3d-44a9-9cd8-3fe15f1a8daa",
 			"title": "Todo",
-			"tasks": [
-				"e7cd90d5-188d-48f7-82dd-426edd7b2ae6"
-			]
+			"tasks": []
 		},
 		{
 			"uuid": "72416c0a-c61c-447b-bdd3-203ef6c94d1d",
 			"title": "Doing",
 			"tasks": [
-				"41979142-c133-45df-98e4-979a8df55940"
+				"e7cd90d5-188d-48f7-82dd-426edd7b2ae6"
 			]
 		},
 		{
 			"uuid": "a2a6d3b2-3721-41d7-9e1a-084c21b77fd3",
 			"title": "Done",
 			"tasks": [
-				"685eea7f-467b-4889-9356-ad70509ff959"
+				"685eea7f-467b-4889-9356-ad70509ff959",
+				"41979142-c133-45df-98e4-979a8df55940"
 			]
 		}
 	],
@@ -47,7 +46,7 @@
 		{
 			"uuid": "e7cd90d5-188d-48f7-82dd-426edd7b2ae6",
 			"title": "Player Gameplay State Machine",
-			"description": "",
+			"description": "- Signals as Transitions",
 			"category": "01e3b43e-1342-4529-9b69-b66c3d858ec4",
 			"steps": []
 		}

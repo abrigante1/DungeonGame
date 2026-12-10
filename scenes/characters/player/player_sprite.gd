@@ -30,10 +30,11 @@ class AnimationCondition:
 # ----- Input State
 var input_direction: Vector2: 
 	set = _set_input_direction;
+	
+var attack_1: bool = false;
+var attack_2: bool = false;
 
-# ----- Internal State
-var _last_facing_direction: Vector2 = Vector2(0, 1);
-
+# ----- Animation Parameters
 var _hurt_condition := AnimationCondition.new("parameters/conditions/hurt");
 var _dead_condition := AnimationCondition.new("parameters/conditions/dead");
 var _fall_condition := AnimationCondition.new("parameters/conditions/falling");
@@ -48,8 +49,16 @@ var _dead_blend_position: String = "parameters/Dead/blend_position";
 var _attack_1_blend_position: String = "parameters/Attacking/Attack_1/blend_position";
 var _attack_2_blend_position: String = "parameters/Attacking/Attack_2/blend_position";
 
+# ----- Sprite State
+@export var can_interrupt: bool = false;
+
+var _last_facing_direction: Vector2 = Vector2(0, 1);
+var _playback_control: AnimationNodeStateMachinePlayback;
+
+
 # ----- Tree Dependencies
 @onready var animation_tree: AnimationTree = $AnimationTree
+
 
 # ----- Setters
 
@@ -74,11 +83,17 @@ func _set_input_direction(value: Vector2) -> void:
 func _ready() -> void:
 	animation_tree.active = true;
 	animation_tree.advance_expression_base_node = self.get_path();
+	_playback_control = animation_tree.get("parameters/playback");
 	
 func _physics_process(_delta: float) -> void:
 	_update_animation();
+	
+# ----- Public Utility
 
-# ----- Utility
+func repeat() -> void:
+	_playback_control.start(_playback_control.get_current_node());
+	
+# ----- Internal Utility
 
 func _update_animation() -> void:
 	_hurt_condition.update_and_apply_condition(
@@ -96,19 +111,19 @@ func _update_animation() -> void:
 		animation_tree
 	);
 	
-	var attack_1: bool = Input.is_action_just_pressed("attack_1"); 
+	_attacking_condition.update_and_apply_condition(
+		attack_1 or attack_2,
+		animation_tree
+	);
+	
 	_attack_1_condition.apply_and_update_condition(
 		attack_1, 
 		animation_tree
 	);
 	
-	var attack_2: bool = Input.is_action_just_pressed("attack_2");
 	_attack_2_condition.apply_and_update_condition(
 		attack_2, 
 		animation_tree
 	);
 
-	_attacking_condition.update_and_apply_condition(
-		attack_1 or attack_2,
-		animation_tree
-	);
+

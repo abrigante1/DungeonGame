@@ -11,5 +11,6 @@ static func resolve(instigator: Hitbox2D, victim: Hurtbox2D):
 	var victim_stats: Stats = victim.stats_container.stats;
 	
 	var damage_dealt: int = instigator_stats.attack - victim_stats.defense;
+	damage_dealt = max(1, damage_dealt); # Ensure damage dealt is never 0 (TODO: Do I actually want this?)
 	victim_stats.health -= damage_dealt;
 	return;

@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cklbv6fj2jw04" path="res://assets/characters/player/variant-black/asha_black_falling_32x32.png" id="3_42irl"]
 [ext_resource type="Script" uid="uid://bfmoe5nef5byo" path="res://scenes/characters/player/player_sprite.gd" id="3_686vu"]
 [ext_resource type="Texture2D" uid="uid://bavvy68gm565q" path="res://assets/characters/player/variant-black/combat/asha_black_attack_2_48x48.png" id="3_djydg"]
+[ext_resource type="Script" uid="uid://cxf5pjlbe745k" path="res://scenes/characters/player/state_machine/player_state_machine.gd" id="3_hv5x3"]
 [ext_resource type="Texture2D" uid="uid://cjofghc8t7ugs" path="res://assets/characters/player/variant-black/asha_black_hurt_32x32.png" id="4_3xnwo"]
 [ext_resource type="Texture2D" uid="uid://bb385mbq375ub" path="res://assets/characters/player/variant-black/asha_black_run_32x32.png" id="6_djydg"]
 [ext_resource type="Texture2D" uid="uid://bu1esi0i5ec10" path="res://assets/characters/player/variant-black/asha_black_walk_32x32.png" id="7_bsn6e"]
@@ -1953,13 +1954,13 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_xuses"]
 states/Attack_1/node = SubResource("AnimationNodeBlendSpace2D_3xnwo")
-states/Attack_1/position = Vector2(543, -51.333336)
+states/Attack_1/position = Vector2(541.513, -47.333336)
 states/Attack_2/node = SubResource("AnimationNodeBlendSpace2D_djydg")
 states/Attack_2/position = Vector2(542.7778, 208.00003)
 states/End/position = Vector2(825.3333, 89.111115)
 states/Start/position = Vector2(255.33334, 88.66667)
 transitions = ["Start", "Attack_1", SubResource("AnimationNodeStateMachineTransition_blysn"), "Start", "Attack_2", SubResource("AnimationNodeStateMachineTransition_hv5x3"), "Attack_1", "End", SubResource("AnimationNodeStateMachineTransition_ykrpk"), "Attack_2", "End", SubResource("AnimationNodeStateMachineTransition_i1nod")]
-graph_offset = Vector2(-239, -154)
+graph_offset = Vector2(-101, -237)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a1tmt"]
 animation = &"idle_side_left"
@@ -2141,7 +2142,7 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_2v4cy"]
 states/Attacking/node = SubResource("AnimationNodeStateMachine_xuses")
-states/Attacking/position = Vector2(175.966, -144.76596)
+states/Attacking/position = Vector2(176.21843, -143.43262)
 states/BaseMovement/node = SubResource("AnimationNodeStateMachine_y1n14")
 states/BaseMovement/position = Vector2(175.66666, 82.981735)
 states/Dead/node = SubResource("AnimationNodeBlendSpace2D_8521d")
@@ -2155,7 +2156,7 @@ states/falling/position = Vector2(265.60303, 339.701)
 "states/falling 2/node" = SubResource("AnimationNodeAnimation_42irl")
 "states/falling 2/position" = Vector2(94.748795, 340.73666)
 transitions = ["Start", "BaseMovement", SubResource("AnimationNodeStateMachineTransition_6f8kr"), "BaseMovement", "Hurt", SubResource("AnimationNodeStateMachineTransition_b6f36"), "BaseMovement", "Dead", SubResource("AnimationNodeStateMachineTransition_kf3ru"), "Hurt", "Dead", SubResource("AnimationNodeStateMachineTransition_cv4kw"), "Hurt", "BaseMovement", SubResource("AnimationNodeStateMachineTransition_jvryk"), "Dead", "BaseMovement", SubResource("AnimationNodeStateMachineTransition_8521d"), "BaseMovement", "falling", SubResource("AnimationNodeStateMachineTransition_42irl"), "falling", "falling 2", SubResource("AnimationNodeStateMachineTransition_3xnwo"), "falling 2", "BaseMovement", SubResource("AnimationNodeStateMachineTransition_djydg"), "BaseMovement", "Attacking", SubResource("AnimationNodeStateMachineTransition_bsn6e"), "Attacking", "BaseMovement", SubResource("AnimationNodeStateMachineTransition_4kqyw")]
-graph_offset = Vector2(-322.5846, 5.2340393)
+graph_offset = Vector2(-483.5846, -213.76596)
 
 [sub_resource type="Animation" id="Animation_j8rto"]
 length = 0.001
@@ -2169,7 +2170,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [&"idle_up"]
+"values": [&"idle_down"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -2193,7 +2194,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2267,10 +2268,22 @@ tracks/8/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".:can_interrupt")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_svuau"]
 resource_name = "attack_1_down"
-length = 0.26666668
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2290,7 +2303,7 @@ tracks/1/path = NodePath(".:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002, 0.23333335),
+"times": PackedFloat32Array(0, 0.025000002, 0.050000004, 0.075, 0.10000001, 0.125, 0.15, 0.17500001),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7]
@@ -2302,7 +2315,7 @@ tracks/2/path = NodePath("../Hitbox2D:monitoring")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"times": PackedFloat32Array(0, 0.050000004, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2314,7 +2327,7 @@ tracks/3/path = NodePath("../Hitbox2D:monitorable")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"times": PackedFloat32Array(0, 0.050000004, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2326,7 +2339,7 @@ tracks/4/path = NodePath("../Hitbox2D:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"times": PackedFloat32Array(0, 0.050000004, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2355,10 +2368,22 @@ tracks/6/keys = {
 "update": 1,
 "values": [4.712389]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:can_interrupt")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_ro20i"]
 resource_name = "attack_1_side_left"
-length = 0.26666668
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2378,7 +2403,7 @@ tracks/1/path = NodePath(".:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002, 0.23333335),
+"times": PackedFloat32Array(0, 0.025000002, 0.050000004, 0.075, 0.10000001, 0.125, 0.15, 0.17500001),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7]
@@ -2390,7 +2415,7 @@ tracks/2/path = NodePath("../Hitbox2D:monitoring")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"times": PackedFloat32Array(0, 0.050000004, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2402,7 +2427,7 @@ tracks/3/path = NodePath("../Hitbox2D:monitorable")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"times": PackedFloat32Array(0, 0.050000004, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2414,7 +2439,7 @@ tracks/4/path = NodePath("../Hitbox2D:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"times": PackedFloat32Array(0, 0.050000004, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2443,10 +2468,22 @@ tracks/6/keys = {
 "update": 1,
 "values": [0.0]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:can_interrupt")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_8y75b"]
 resource_name = "attack_1_side_right"
-length = 0.2666700139079243
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2466,7 +2503,7 @@ tracks/1/path = NodePath(".:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002, 0.23333335),
+"times": PackedFloat32Array(0, 0.025000002, 0.050000004, 0.075, 0.10000001, 0.125, 0.15, 0.17500001),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7]
@@ -2478,7 +2515,7 @@ tracks/2/path = NodePath("../Hitbox2D:monitoring")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"times": PackedFloat32Array(0, 0.050000004, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2490,7 +2527,7 @@ tracks/3/path = NodePath("../Hitbox2D:monitorable")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"times": PackedFloat32Array(0, 0.050000004, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2502,7 +2539,7 @@ tracks/4/path = NodePath("../Hitbox2D:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"times": PackedFloat32Array(0, 0.050000004, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2531,10 +2568,22 @@ tracks/6/keys = {
 "update": 1,
 "values": [0.0]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:can_interrupt")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_tebod"]
 resource_name = "attack_1_up"
-length = 0.26666668
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2554,7 +2603,7 @@ tracks/1/path = NodePath(".:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.20000002, 0.23333335),
+"times": PackedFloat32Array(0, 0.025000002, 0.050000004, 0.075, 0.10000001, 0.125, 0.15, 0.17500001),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7]
@@ -2566,7 +2615,7 @@ tracks/2/path = NodePath("../Hitbox2D:monitoring")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"times": PackedFloat32Array(0, 0.050000004, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2578,7 +2627,7 @@ tracks/3/path = NodePath("../Hitbox2D:monitorable")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"times": PackedFloat32Array(0, 0.050000004, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2590,7 +2639,7 @@ tracks/4/path = NodePath("../Hitbox2D:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"times": PackedFloat32Array(0, 0.050000004, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2619,10 +2668,22 @@ tracks/6/keys = {
 "update": 1,
 "values": [1.5707963267948966]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:can_interrupt")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_6nfx3"]
 resource_name = "attack_2_down"
-length = 0.16667000869251786
+length = 0.13333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2642,7 +2703,7 @@ tracks/1/path = NodePath(".:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334),
+"times": PackedFloat32Array(0, 0.025000002, 0.050000004, 0.075, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4]
@@ -2666,7 +2727,7 @@ tracks/3/path = NodePath("../Hitbox2D:monitoring")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.1),
+"times": PackedFloat32Array(0, 0.025000002, 0.075),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2678,7 +2739,7 @@ tracks/4/path = NodePath("../Hitbox2D:monitorable")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.1),
+"times": PackedFloat32Array(0, 0.025000002, 0.075),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2690,7 +2751,7 @@ tracks/5/path = NodePath("../Hitbox2D:visible")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.1),
+"times": PackedFloat32Array(0, 0.025000002, 0.075),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [false, true, false]
@@ -2707,10 +2768,22 @@ tracks/6/keys = {
 "update": 1,
 "values": [Vector2(1, 1)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:can_interrupt")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.033333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_3hnlq"]
 resource_name = "attack_2_side_left"
-length = 0.16667000869251786
+length = 0.13333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2730,15 +2803,27 @@ tracks/1/path = NodePath(".:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334),
+"times": PackedFloat32Array(0, 0.025000002, 0.050000004, 0.075, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:can_interrupt")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.033333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_d73qs"]
 resource_name = "attack_2_side_right"
-length = 0.16667000869251786
+length = 0.13333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2758,7 +2843,7 @@ tracks/1/path = NodePath(".:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333333),
+"times": PackedFloat32Array(0, 0.025000002, 0.050000004, 0.075, 0.099999994),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4]
@@ -2766,7 +2851,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_u6wme"]
 resource_name = "attack_2_up"
-length = 0.16667000869251786
+length = 0.13333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2786,7 +2871,7 @@ tracks/1/path = NodePath(".:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334),
+"times": PackedFloat32Array(0, 0.025000002, 0.050000004, 0.075, 0.10000001),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4]
@@ -3304,16 +3389,29 @@ size = Vector2(16, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v42im"]
 size = Vector2(16, 16)
 
+[sub_resource type="SystemFont" id="SystemFont_4kqyw"]
+hinting = 0
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_hv5x3"]
+font = SubResource("SystemFont_4kqyw")
+font_size = 10
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=216847404]
 script = ExtResource("1_gfjak")
 stats = SubResource("Resource_3xnwo")
 
+[node name="PlayerStateMachine" type="Node" parent="." unique_id=334824347]
+script = ExtResource("3_hv5x3")
+metadata/_custom_type_script = "uid://cxf5pjlbe745k"
+
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=443789471]
-y_sort_enabled = true
 rotation = 0.0060841287
 scale = Vector2(0.99999994, 0.99999994)
 sprite_frames = SubResource("SpriteFrames_1eyyu")
-animation = &"idle_up"
+animation = &"idle_down"
 script = ExtResource("3_686vu")
 metadata/_edit_lock_ = true
 
@@ -3348,16 +3446,31 @@ monitorable = false
 script = ExtResource("12_blysn")
 metadata/_custom_type_script = "uid://b0oj45ht3ce6s"
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hitbox2D" unique_id=539477408]
+[node name="Attack1" type="CollisionPolygon2D" parent="Hitbox2D" unique_id=539477408]
 polygon = PackedVector2Array(-17, 9, -17, -13, -7, -13, -7, 9, 5, 9, 5, 20, -7, 20)
+
+[node name="Attack2" type="CollisionPolygon2D" parent="Hitbox2D" unique_id=307213474]
+visible = false
+position = Vector2(13, 2)
+polygon = PackedVector2Array(14, -3, 1.1, 1.48, 0, 0)
+disabled = true
 
 [node name="Hurtbox2D" type="Area2D" parent="." unique_id=55424718]
 visible = false
 collision_layer = 2147483648
 collision_mask = 0
+monitoring = false
 script = ExtResource("13_hv5x3")
 metadata/_custom_type_script = "uid://qwlch5pxr8gp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox2D" unique_id=742316881]
 shape = SubResource("RectangleShape2D_v42im")
 debug_color = Color(0, 0.6456054, 0.26315576, 0.41960785)
+
+[node name="Label" type="Label" parent="." unique_id=1712255266]
+offset_left = -50.0
+offset_top = 12.0
+offset_right = 50.0
+offset_bottom = 35.0
+label_settings = SubResource("LabelSettings_hv5x3")
+horizontal_alignment = 1
