@@ -10,13 +10,16 @@
 		{
 			"uuid": "4c415343-0c3d-44a9-9cd8-3fe15f1a8daa",
 			"title": "Todo",
-			"tasks": []
+			"tasks": [
+				"4d7b1106-f903-4452-b425-0d3b69aa829a",
+				"ea6099f1-0a58-41a0-979a-6fa6b66772bd"
+			]
 		},
 		{
 			"uuid": "72416c0a-c61c-447b-bdd3-203ef6c94d1d",
 			"title": "Doing",
 			"tasks": [
-				"e7cd90d5-188d-48f7-82dd-426edd7b2ae6"
+				"671451c5-0b70-4e3c-a831-666b7d33d23e"
 			]
 		},
 		{
@@ -24,7 +27,8 @@
 			"title": "Done",
 			"tasks": [
 				"685eea7f-467b-4889-9356-ad70509ff959",
-				"41979142-c133-45df-98e4-979a8df55940"
+				"41979142-c133-45df-98e4-979a8df55940",
+				"e7cd90d5-188d-48f7-82dd-426edd7b2ae6"
 			]
 		}
 	],
@@ -46,7 +50,28 @@
 		{
 			"uuid": "e7cd90d5-188d-48f7-82dd-426edd7b2ae6",
 			"title": "Player Gameplay State Machine",
-			"description": "- Signals as Transitions",
+			"description": "",
+			"category": "01e3b43e-1342-4529-9b69-b66c3d858ec4",
+			"steps": []
+		},
+		{
+			"uuid": "4d7b1106-f903-4452-b425-0d3b69aa829a",
+			"title": "Signals as Transitions",
+			"description": "",
+			"category": "01e3b43e-1342-4529-9b69-b66c3d858ec4",
+			"steps": []
+		},
+		{
+			"uuid": "ea6099f1-0a58-41a0-979a-6fa6b66772bd",
+			"title": "BufferedInput Class",
+			"description": "",
+			"category": "01e3b43e-1342-4529-9b69-b66c3d858ec4",
+			"steps": []
+		},
+		{
+			"uuid": "671451c5-0b70-4e3c-a831-666b7d33d23e",
+			"title": "Composite States",
+			"description": "",
 			"category": "01e3b43e-1342-4529-9b69-b66c3d858ec4",
 			"steps": []
 		}
