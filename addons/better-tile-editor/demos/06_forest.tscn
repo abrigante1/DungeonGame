@@ -1,4 +1,4 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://8v1bje4nd8uq"]
 
 [ext_resource type="TileSet" path="res://addons/better-tile-editor/demos/tilesets/forest.tres" id="1_o4sx4"]
 

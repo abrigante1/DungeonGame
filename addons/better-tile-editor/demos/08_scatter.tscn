@@ -1,7 +1,7 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://bmor1kbbhrhfw"]
 
 [ext_resource type="TileSet" path="res://addons/better-tile-editor/demos/tilesets/scatter.tres" id="1_1h8ow"]
-[ext_resource type="Script" path="res://addons/better-tile-editor/ScatterLayer.gd" id="2_kb7gy"]
+[ext_resource type="Script" uid="uid://c668lb8wrrnr1" path="res://addons/better-tile-editor/ScatterLayer.gd" id="2_kb7gy"]
 
 [node name="Scatter" type="Node2D" unique_id=242492716]
 

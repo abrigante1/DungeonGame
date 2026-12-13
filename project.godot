@@ -26,7 +26,7 @@ text_editor/external/use_external_editor=true
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/better-tile-editor/plugin.cfg", "res://addons/kanban_tasks/plugin.cfg", "res://addons/rider-plugin/plugin.cfg")
+enabled=PackedStringArray("res://addons/kanban_tasks/plugin.cfg", "res://addons/rider-plugin/plugin.cfg")
 
 [file_customization]
 

@@ -1,4 +1,4 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://bilcvjto7tb68"]
 
 [ext_resource type="TileSet" path="res://addons/better-tile-editor/demos/tilesets/slopes.tres" id="1_hh7jh"]
 

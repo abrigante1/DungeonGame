@@ -1,4 +1,4 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://d2oxa2cr82lvu"]
 
 [ext_resource type="TileSet" path="res://addons/better-tile-editor/demos/tilesets/single_tile.tres" id="1_4jjgi"]
 
