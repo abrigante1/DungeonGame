@@ -23,7 +23,7 @@ A fork of [BetterTerrain](https://github.com/Portponky/better-terrain) by
 - Stretch terrains: one block of tiles that grows to fill any region
 - A slope tool for 2×1 and 1×1 slopes
 - Quick tile animations from a selection of frames, looping or ping-pong
-- A Collisions tool: click tiles, in the atlas or on the map, to make them solid
+- A Collisions tool: click tiles, in the atlas or on the map, to make them solid. While it is selected the map shows the collision shapes of the visible cells, filled and outlined, one colour per physics layer ("Show on map" in its panel)
 - Complete terrain: builds the pieces a Match terrain is missing from quarters of the ones you drew
 - A collision shape editor: detect shapes from the sprite or draw them by hand
 - A Custom data tool to paint, inspect and pick tile custom data, with presets
@@ -105,6 +105,15 @@ To track the latest changes instead, copy `addons/better-tile-editor` from
 - Extra runtime steps for Object, Patch, Scatter and cliffs: see [technical notes](DESIGN.md)
 
 ## Changelog
+
+### 0.5.0 (2026-12-12)
+
+- Map rebuild times after each stroke dropped from over 100 ms to about 25 ms on large maps with many layers.
+- Painting or erasing on layers with mass objects, like a pine forest, stays fast as the map grows and groups each stroke into a single undo step.
+- Single tile paints only the picked tile under the cursor without rebuilding adjacent objects.
+- Collision overlays outline each shape, add a Show on map checkbox in the side panel, and display layers with collision_enabled turned off.
+- The Cliff Level control now works on any plain tile layer.
+- The picker displays scenes, markers, sprites, and collision areas under the cursor alongside their node icons or pictures, letting you select that node directly.
 
 ### 0.4.0 (2026-10-24)
 

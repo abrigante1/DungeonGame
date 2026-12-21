@@ -70,11 +70,52 @@ static func is_level(n: Node) -> bool:
 	return _paints_cliff_terrain(n)
 
 
+## Whether the Level control may act on this layer. A layer only takes part in the stack once it has a
+## faces layer or paints cliff terrain, but setting its level is what creates that faces layer, so the
+## control cannot wait for it.
+static func can_set_level(n: Node) -> bool:
+	if n == null or not (n is TileMapLayer) or str(n.name) == FACES_LAYER_NAME:
+		return false
+	return not (n.get_parent() != null and bool(n.get_parent().get_meta(&"_better_terrain_no_levels", false)))
+
+
+## Per-layer answers of _paints_cliff_terrain while a rebuild pass runs (null outside one). Every layer's
+## rebuild asks it for all its siblings, and each answer scans the whole layer.
+static var _paints_cache = null
+
+
+## Start caching _paints_cliff_terrain: the layers' own cells must not change until end_pass_cache.
+static func begin_pass_cache() -> void:
+	_paints_cache = {}
+
+
+static func end_pass_cache() -> void:
+	_paints_cache = null
+
+
 static func _paints_cliff_terrain(tm: TileMapLayer) -> bool:
+	if _paints_cache == null:
+		return _scan_paints_cliff_terrain(tm)
+	var id := tm.get_instance_id()
+	if not _paints_cache.has(id):
+		_paints_cache[id] = _scan_paints_cliff_terrain(tm)
+	return _paints_cache[id]
+
+
+static func _scan_paints_cliff_terrain(tm: TileMapLayer) -> bool:
+	var t := PERF.begin()
+	var r := _scan_paints_cliff_terrain_timed(tm)
+	PERF.end("cliff.paints_scan", t, tm.name)
+	return r
+
+
+static func _scan_paints_cliff_terrain_timed(tm: TileMapLayer) -> bool:
 	var ts := tm.tile_set
 	if ts == null:
 		return false
+	var tc := PERF.begin()
 	var names: Array = CliffData.all_configs(ts).keys()
+	PERF.end("cliff.all_configs", tc)
 	if names.is_empty():
 		return false
 	var meta: Dictionary = ts.get_meta(&"_better_terrain", {})

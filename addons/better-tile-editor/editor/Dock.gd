@@ -2508,7 +2508,7 @@ func _canvas_input(event: InputEvent) -> bool:
 						undo_manager.add_do_method(tilemap, &"erase_cell", coord)
 			
 			undo_manager.add_do_method(BetterTileEditor, &"update_terrain_area", tilemap, area)
-			_add_post_process(rectangle_cells, paint_mode == PaintMode.ERASE, false)
+			_add_post_process(rectangle_cells, paint_mode == PaintMode.ERASE, false, _is_single(type))
 			if ObjectTerrain.has_mass(tileset):
 				terrain_undo.create_tile_restore_point(undo_manager, tilemap, _restore_cells(rectangle_cells))
 			terrain_undo.create_tile_restore_point_area(undo_manager, tilemap, area.grow(2))
@@ -2529,7 +2529,7 @@ func _canvas_input(event: InputEvent) -> bool:
 				for c in cells:
 					undo_manager.add_do_method(tilemap, &"erase_cell", c)
 			undo_manager.add_do_method(BetterTileEditor, &"update_terrain_cells", tilemap, cells)
-			_add_post_process(cells, paint_mode == PaintMode.ERASE, false)
+			_add_post_process(cells, paint_mode == PaintMode.ERASE, false, _is_single(type))
 			terrain_undo.create_tile_restore_point(undo_manager, tilemap, _restore_cells(cells))
 			undo_manager.commit_action()
 			update_overlay.emit()
@@ -2668,7 +2668,7 @@ func _canvas_input(event: InputEvent) -> bool:
 				for c in cells:
 					terrain_undo.add_do_method(undo_manager, tilemap, &"erase_cell", [c])
 			terrain_undo.add_do_method(undo_manager, BetterTileEditor, &"update_terrain_cells", [tilemap, cells])
-			_add_post_process(cells, paint_mode == PaintMode.ERASE, true)
+			_add_post_process(cells, paint_mode == PaintMode.ERASE, true, _is_single(type))
 			terrain_undo.create_tile_restore_point(undo_manager, tilemap, _restore_cells(cells))
 			undo_manager.commit_action()
 			terrain_undo.action_count += 1
@@ -2693,13 +2693,14 @@ func _scattered_with_brush(type: int, cells: Array) -> Array:
 		and rect.has_point(decor.get_cell_atlas_coords(c)))
 
 
-func _add_post_process(cells: Array, erasing: bool, merged: bool) -> void:
+## [param loose]: the cells got the Single tile brush, see [method ObjectTerrain.fix_cells].
+func _add_post_process(cells: Array, erasing: bool, merged: bool, loose := false) -> void:
 	var t := PERF.begin()
-	_add_post_process_timed(cells, erasing, merged)
+	_add_post_process_timed(cells, erasing, merged, loose)
 	PERF.end("dock.post_process", t)
 
 
-func _add_post_process_timed(cells: Array, erasing: bool, merged: bool) -> void:
+func _add_post_process_timed(cells: Array, erasing: bool, merged: bool, loose: bool) -> void:
 	if erasing:
 		_scatter_paint(cells, true, merged)
 		if cells.all(func(c): return tilemap.get_cell_source_id(c) == -1):
@@ -2721,9 +2722,9 @@ func _add_post_process_timed(cells: Array, erasing: bool, merged: bool) -> void:
 	if cells.is_empty() or !ObjectTerrain.has_objects(tileset) or not ObjectTerrain.stroke_affects_objects(tilemap, cells, -1 if erasing else selected_entry):
 		return
 	if merged:
-		terrain_undo.add_do_method(undo_manager, ObjectTerrain, &"fix_cells", [tilemap, cells, erasing, selected_entry])
+		terrain_undo.add_do_method(undo_manager, ObjectTerrain, &"fix_cells", [tilemap, cells, erasing, selected_entry, loose])
 	else:
-		undo_manager.add_do_method(ObjectTerrain, &"fix_cells", tilemap, cells, erasing, selected_entry)
+		undo_manager.add_do_method(ObjectTerrain, &"fix_cells", tilemap, cells, erasing, selected_entry, loose)
 	if ObjectTerrain.has_mass(tileset):
 		undo_manager.add_undo_method(ObjectTerrain, &"fix_mass_deferred", tilemap)
 
@@ -2737,9 +2738,11 @@ func _restore_cells(cells: Array) -> Array:
 	cells = STRETCH_TERRAIN.affected(tilemap, BetterTileEditor, cells)
 	if not ObjectTerrain.stroke_affects_objects(tilemap, cells, -1 if paint_mode == PaintMode.ERASE else selected_entry):
 		return cells
+	var restore: Array = ObjectTerrain.expand_cells(tilemap, cells) if ObjectTerrain.has_objects(tileset) else cells
+	# Beyond the stroke, the mass pass rewrites only the cells holding mass drawings.
 	if ObjectTerrain.has_mass(tileset):
-		cells = cells + tilemap.get_used_cells()
-	return ObjectTerrain.expand_cells(tilemap, cells) if ObjectTerrain.has_objects(tileset) else cells
+		restore = restore + ObjectTerrain.mass_cells(tilemap)
+	return restore
 
 
 func _cells_in_area(area: Rect2i) -> Array:
@@ -3243,7 +3246,7 @@ func _pick_at_timed(cell: Vector2i) -> void:
 		if _picker_active() and _tool_before_pick != null:
 			_tool_before_pick.button_pressed = true
 		return
-	if entries.size() > 1 or (entries.size() == 1 and entries[0].has("target")):
+	if entries.size() > 1 or (entries.size() == 1 and (entries[0].has("target") or entries[0].kind == &"scene")):
 		if _picker_active() and _tool_before_pick != null:
 			_tool_before_pick.button_pressed = true
 		if entries.size() == 1:
@@ -3272,9 +3275,10 @@ func _pick_at_timed(cell: Vector2i) -> void:
 		selection.add_node(layer)
 		EditorInterface.edit_node(layer)
 		# The dock may switch tileset first, so pick deferred.
-		_pick_from.call_deferred(layer, at)
+		_pick_from.call_deferred(layer, at, _pick_is_tile())
 		return
-	_pick_from(layer, at)
+	# With Single tile chosen the picker takes the tile, not the terrain it belongs to.
+	_pick_from(layer, at, _pick_is_tile())
 
 
 var _instanced_dialog: ConfirmationDialog
@@ -3346,8 +3350,9 @@ func _pick_entries(cell: Vector2i) -> Array:
 		return []
 	var root := EditorInterface.get_edited_scene_root()
 	var point := tilemap.to_global(tilemap.map_to_local(cell))
-	# Scattered pieces are drawn in front of their layer, so they come first.
-	var entries := _scatter_piece_entries(point, root)
+	# Instanced scenes and scattered pieces are drawn in front of the layers, so they come first.
+	var entries := _scene_entries(point, root)
+	entries.append_array(_scatter_piece_entries(point, root))
 	for hit in _layers_at(point):
 		var layer: TileMapLayer = hit[0]
 		var label := str(layer.name) if layer == root else str(root.get_path_to(layer))
@@ -3359,6 +3364,119 @@ func _pick_entries(cell: Vector2i) -> Array:
 			entries.append({kind = &"terrain", layer = layer, cell = hit[1], terrain = id,
 				label = str(terrain.name), color = terrain.color})
 	return entries
+
+
+## A row for each node of the edited scene that draws under [param point], topmost first: instanced
+## scenes, markers, sprites and the bodies or areas whose collision shape covers it. Instances that hold
+## tile layers (a whole map) are left out: their tiles have their own rows.
+func _scene_entries(point: Vector2, root: Node) -> Array:
+	var hits := []
+	if root == null:
+		return hits
+	var seen := {}
+	var order := 0
+	for found in root.find_children("*", "CanvasItem", true, false):
+		order += 1
+		# Untyped: the members read below depend on the node's class.
+		var item = found
+		if item.owner != root or not item.is_visible_in_tree() or item is TileMapLayer or item is Control:
+			continue
+		var target: Node2D = null
+		var area := Rect2()
+		if not item.scene_file_path.is_empty() and item is Node2D:
+			if not item.find_children("*", "TileMapLayer", true, false).is_empty():
+				continue
+			target = item
+			area = _scene_rect(item)
+		elif item is Marker2D:
+			target = item
+			var extents: Vector2 = Vector2.ONE * float(item.gizmo_extents)
+			area = item.get_global_transform() * Rect2(-extents, extents * 2.0)
+		elif item is Sprite2D or item is AnimatedSprite2D:
+			target = item
+			area = _scene_rect(item)
+		elif item is CollisionShape2D or item is CollisionPolygon2D:
+			var local := Rect2()
+			if item is CollisionShape2D and item.shape != null:
+				local = item.shape.get_rect()
+			elif item is CollisionPolygon2D and item.polygon.size() > 0:
+				local = Rect2(item.polygon[0], Vector2.ZERO)
+				for v in item.polygon:
+					local = local.expand(v)
+			if not local.has_area():
+				continue
+			area = item.get_global_transform() * local
+			# The shape stands for the area or body it belongs to.
+			var body := item.get_parent() as Node2D
+			target = body if body is CollisionObject2D and body.owner == root else item
+		if target == null or not area.has_point(point):
+			continue
+		if seen.has(target):
+			continue
+		seen[target] = true
+		hits.append([target, [_effective_z(item), order]])
+	hits.sort_custom(func(a, b): return a[1] > b[1])
+	var entries := []
+	for hit in hits:
+		var node: Node2D = hit[0]
+		var path := str(node.name) if node == root else str(root.get_path_to(node))
+		entries.append({kind = &"scene", node = node, label = path})
+	return entries
+
+
+## Global area an instanced scene draws: its sprites, or a tile around its position when it has none.
+func _scene_rect(node: Node2D) -> Rect2:
+	var area := Rect2()
+	var items: Array = node.find_children("*", "CanvasItem", true, false)
+	items.push_front(node)
+	for item in items:
+		if not (item is CanvasItem) or not item.is_visible_in_tree():
+			continue
+		var local := Rect2()
+		if item is Sprite2D and item.texture != null:
+			local = item.get_rect()
+		elif item is AnimatedSprite2D and item.sprite_frames != null \
+				and item.sprite_frames.has_animation(item.animation) \
+				and item.sprite_frames.get_frame_count(item.animation) > 0:
+			var texture: Texture2D = item.sprite_frames.get_frame_texture(item.animation,
+				clampi(item.frame, 0, item.sprite_frames.get_frame_count(item.animation) - 1))
+			if texture != null:
+				var size := texture.get_size()
+				local = Rect2(item.offset - (size / 2.0 if item.centered else Vector2.ZERO), size)
+		elif item is TextureRect and item.texture != null:
+			local = Rect2(Vector2.ZERO, item.size)
+		if not local.has_area():
+			continue
+		var global: Rect2 = item.get_global_transform() * local
+		area = global if not area.has_area() else area.merge(global)
+	if not area.has_area():
+		var half := Vector2(8, 8)
+		if tilemap != null and tilemap.tile_set != null:
+			half = Vector2(tilemap.tile_set.tile_size) * tilemap.global_scale.abs() / 2.0
+		area = Rect2(node.global_position - half, half * 2.0)
+	return area
+
+
+## The picture of a node for its picker row: an instanced scene's sprite, a sprite's frame, else its class icon.
+func _scene_node_icon(found: Node2D) -> Texture2D:
+	var node = found
+	var icon: Texture2D = null
+	if not node.scene_file_path.is_empty() and ResourceLoader.exists(node.scene_file_path):
+		icon = _scene_sprite(load(node.scene_file_path) as PackedScene)
+	elif node is Sprite2D and node.texture != null:
+		icon = node.texture
+	elif node is AnimatedSprite2D and node.sprite_frames != null and node.sprite_frames.has_animation(node.animation) \
+			and node.sprite_frames.get_frame_count(node.animation) > 0:
+		icon = node.sprite_frames.get_frame_texture(node.animation, 0)
+	if icon == null:
+		icon = _node_class_icon(node)
+	return icon
+
+
+func _node_class_icon(node: Node) -> Texture2D:
+	var theme := EditorInterface.get_editor_theme()
+	var icon_name := &"PackedScene" if not node.scene_file_path.is_empty() else StringName(node.get_class())
+	return theme.get_icon(icon_name, &"EditorIcons") if theme.has_icon(icon_name, &"EditorIcons") else theme.get_icon(&"Node", &"EditorIcons")
 
 
 ## A row for each piece scattered under [param point], and one for its scatter terrain: a support
@@ -3394,6 +3512,14 @@ func _scatter_piece_entries(point: Vector2, root: Node) -> Array:
 ## Picks from the layer chosen in the menu and makes it the edited one: a tile row as a loose tile, a
 ## terrain row its terrain. A scattered piece's rows edit its owner ([code]target[/code]).
 func _pick_from_entry(entry: Dictionary) -> void:
+	if entry.kind == &"scene":
+		var node: Node = entry.node
+		if is_instance_valid(node):
+			var selection := EditorInterface.get_selection()
+			selection.clear()
+			selection.add_node(node)
+			EditorInterface.edit_node(node)
+		return
 	var layer: TileMapLayer = entry.layer
 	if not is_instance_valid(layer):
 		return
@@ -3464,12 +3590,16 @@ func _draw_pick_preview(overlay: Control, transform: Transform2D) -> void:
 		var hint := ""
 		if not entries.is_empty():
 			var top: Dictionary = entries[0]
-			var layers := entries.filter(func(e): return e.kind == &"layer").size()
+			var layers := entries.filter(func(e): return e.kind in [&"layer", &"scene"]).size()
 			if layers > 1:
 				hint = _choice_hint(top.label, layers - 1)
 			elif entries.size() > 1:
 				hint = "%s   (click to choose tile or terrain)" % top.label
-			preview = _block_preview(top.layer, _same_tile_cells(top.layer, top.cell))
+			elif top.kind == &"scene":
+				hint = "%s   (click to select it)" % top.label
+			var tiles := entries.filter(func(e): return e.has("layer"))
+			if not tiles.is_empty():
+				preview = _block_preview(tiles[0].layer, _same_tile_cells(tiles[0].layer, tiles[0].cell))
 		_pick_preview_cache = {cell = current_position, preview = preview, hint = hint}
 	_draw_block_preview(overlay, transform, _pick_preview_cache.preview, Color(0.4, 0.8, 1.0), _pick_preview_cache.hint)
 	PERF.end("dock.pick_preview", t)
@@ -4658,7 +4788,7 @@ func _bucket_fill(region: Array, erasing: bool, anchor: Vector2i, on_faces := fa
 		for c in cells:
 			undo_manager.add_do_method(tilemap, &"erase_cell", c)
 	undo_manager.add_do_method(BetterTileEditor, &"update_terrain_cells", tilemap, cells)
-	_add_post_process(cells, erasing, false)
+	_add_post_process(cells, erasing, false, _is_single(type))
 	terrain_undo.create_tile_restore_point(undo_manager, tilemap, _restore_cells(cells))
 	undo_manager.commit_action()
 
@@ -4859,6 +4989,12 @@ func _fill_pick_menu(entries: Array, names: Array) -> void:
 	_layer_menu.add_pick_header(headings)
 	for id in entries.size():
 		var entry: Dictionary = entries[id]
+		if entry.kind == &"scene":
+			var node: Node2D = entry.node
+			var shown := node.scene_file_path.get_file().get_basename() if not node.scene_file_path.is_empty() else node.get_class()
+			var head := &"PackedScene" if not node.scene_file_path.is_empty() else StringName(node.get_class())
+			_layer_menu.add_pick_row(names[id], [{id = id, icon = _scene_node_icon(node), name = shown}], head)
+			continue
 		if entry.kind != &"layer":
 			continue
 		var tile := _cell_tile_label(entry.layer, entry.cell, false)
@@ -5009,6 +5145,11 @@ func _track_layer_menu_changed(id: int) -> void:
 		_show_chosen_regions()
 	else:
 		var entry: Dictionary = entries[id]
+		if entry.kind == &"scene":
+			_fade_layers(null)
+			_set_wand_preview(null, {})
+			update_overlay.emit()
+			return
 		match entry.kind:
 			&"all", &"seen":
 				_fade_layers(null)
@@ -5487,9 +5628,8 @@ func _sync_cliff_rows() -> void:
 	_rows_syncing = true
 	_rows_spin.value = CLIFF_TERRAIN.rows_for(tilemap) if tilemap != null else 0
 	if _level_spin != null:
-		var takes_part := tilemap != null and CLIFF_TERRAIN.is_level(tilemap)
-		_level_spin.editable = takes_part
-		_level_spin.value = CLIFF_TERRAIN.level_of(tilemap) if takes_part else 0
+		_level_spin.editable = CLIFF_TERRAIN.can_set_level(tilemap)
+		_level_spin.value = CLIFF_TERRAIN.level_of(tilemap)
 		_level_reset.disabled = level_override == null or int(level_override) < 0
 	if _fixed_z != null:
 		_fixed_z.disabled = tilemap == null
@@ -5907,6 +6047,7 @@ func _build_options_window() -> void:
 	_collision_on_map_check.focus_mode = Control.FOCUS_NONE
 	_collision_on_map_check.toggled.connect(func(on: bool) -> void:
 		settings.set_setting(COLLISIONS.OVERLAY_ON_MAP_SETTING, on)
+		_sync_collision_mode()
 		update_overlay.emit())
 	side.add_child(_collision_on_map_check)
 
@@ -6073,6 +6214,8 @@ func _watch_layer_order() -> void:
 	# Undo changes bypass paint handlers, so watch history changes for regeneration.
 	if undo_manager != null and not undo_manager.version_changed.is_connected(_mark_cliffs_dirty):
 		undo_manager.version_changed.connect(_mark_cliffs_dirty)
+	if undo_manager != null and not undo_manager.version_changed.is_connected(_refresh_collision_overlay):
+		undo_manager.version_changed.connect(_refresh_collision_overlay)
 
 	var parent: Node = tilemap.get_parent() if tilemap != null else null
 	if parent == _order_watch_parent:
@@ -6109,21 +6252,33 @@ func _rebuild_cliffs_now_timed() -> void:
 		return
 
 	var changed := false
+	# Cliff rebuilds only write faces layers, so the levels' own cells hold still for the whole pass.
+	CLIFF_TERRAIN.begin_pass_cache()
 	for c in targets:
 		if c is TileMapLayer:
 			var t := PERF.begin()
 			var rep: Dictionary = CLIFF_TERRAIN.rebuild(c, BetterTileEditor, false)
 			PERF.end("cliffs.rebuild", t, "%s cells=%d written=%d" % [c.name, c.get_used_cells().size(), rep.written])
 			changed = changed or rep.written > 0 or rep.cleared > 0
+	CLIFF_TERRAIN.end_pass_cache()
 	for c in targets:
 		if c is TileMapLayer:
 			var t := PERF.begin()
 			var lk: Dictionary = EXEMPLAR_TERRAIN.rebuild(c, BetterTileEditor)
 			PERF.end("exemplar.rebuild", t, "%s cells=%d" % [c.name, c.get_used_cells().size()])
 			changed = changed or lk.region > 0 or lk.edges > 0
-			changed = STRETCH_TERRAIN.rebuild(c, BetterTileEditor).written > 0 or changed
+			t = PERF.begin()
+			var st: Dictionary = STRETCH_TERRAIN.rebuild(c, BetterTileEditor)
+			PERF.end("stretch.rebuild", t, "%s region=%d" % [c.name, st.region])
+			changed = st.written > 0 or changed
 
 	if changed:
+		update_overlay.emit()
+
+
+## Cells or shapes changed by any undoable edit, the editor's own painter and undo included.
+func _refresh_collision_overlay() -> void:
+	if _collision_mode() and COLLISIONS.overlay_on_map():
 		update_overlay.emit()
 
 
@@ -7565,6 +7720,7 @@ const COLLISION_ENTRY := -10
 const COLLISION_COLOR := Color(0.85, 0.2, 0.2)
 ## Beyond this many cells in view, only used cells are walked for the map overlay.
 const MAX_COLLISION_SCAN := 60000
+const MIN_OUTLINE_TILE_PX := 8.0
 
 var _collision_panel: PanelContainer
 var _collision_layer_index := 0
@@ -7787,6 +7943,11 @@ func _build_collision_panel() -> void:
 	_collision_panel.bits_changed.connect(_set_collision_bits)
 	_collision_panel.all_layers_toggled.connect(func(on: bool) -> void:
 		COLLISIONS.set_show_all_layers(on)
+		update_overlay.emit())
+	_collision_panel.on_map_toggled.connect(func(on: bool) -> void:
+		COLLISIONS.set_overlay_on_map(on)
+		if _collision_on_map_check != null:
+			_collision_on_map_check.set_pressed_no_signal(on)
 		update_overlay.emit())
 	_collision_tip_timer = Timer.new()
 	_collision_tip_timer.one_shot = true
@@ -8133,6 +8294,8 @@ func _draw_map_collisions(overlay: Control, transform: Transform2D) -> void:
 	var mesh := _map_collision_mesh(transform)
 	if not mesh.indices.is_empty():
 		RenderingServer.canvas_item_add_triangle_array(overlay.get_canvas_item(), mesh.indices, mesh.points, mesh.colors)
+	if not mesh.lines.is_empty():
+		overlay.draw_multiline_colors(mesh.lines, mesh.line_colors, 1.0)
 	_draw_level_edges(overlay, transform)
 	if _collision_tip_ready and not _collision_stroking:
 		_draw_collision_tip(overlay, _collision_hits_at(transform.affine_inverse() * _collision_tip_at))
@@ -8171,9 +8334,13 @@ func _map_collision_mesh(transform: Transform2D) -> Dictionary:
 		var view_world := Rect2(tilemap.to_global(tilemap.map_to_local(_view_cells.position)), Vector2.ZERO) \
 			.expand(tilemap.to_global(tilemap.map_to_local(_view_cells.end)))
 		var to_overlay := transform * tilemap.global_transform.affine_inverse()
+		# Outlines only once a tile is big enough on screen for its edges to read.
+		var outlined := absf(transform.get_scale().x) * tileset.tile_size.x >= MIN_OUTLINE_TILE_PX
+		var outline_colors := {}
+		for physics: int in drawn:
+			outline_colors[physics] = Color(drawn[physics], minf(1.0, drawn[physics].a + 0.4))
+		# Layers with collision_enabled off still show their tiles' shapes: games that bake the shapes into their own walls switch it off.
 		for map_layer: TileMapLayer in _collision_layers():
-			if not map_layer.collision_enabled:
-				continue
 			var lo := map_layer.local_to_map(map_layer.to_local(view_world.position)) - Vector2i.ONE
 			var hi := map_layer.local_to_map(map_layer.to_local(view_world.end)) + Vector2i.ONE
 			var area := Rect2i(lo, hi - lo).intersection(map_layer.get_used_rect())
@@ -8196,7 +8363,10 @@ func _map_collision_mesh(transform: Transform2D) -> Dictionary:
 						var td := _cell_tile_data(source_id, coords, alt)
 						shapes[key] = COLLISIONS.cell_polygons(td, physics, alt & COLLISIONS.FLIP_FLAGS) if td != null else []
 					for polygon: PackedVector2Array in shapes[key]:
-						COLLISIONS.add_to_mesh(mesh, cell_transform * polygon, drawn[physics])
+						var shown := cell_transform * polygon
+						COLLISIONS.add_to_mesh(mesh, shown, drawn[physics])
+						if outlined:
+							COLLISIONS.add_outline(mesh, shown, outline_colors[physics])
 	return mesh
 
 ## Walled edges and hops of layers with cliff_hops_at(cell) -> [[direction, landing or null], ...]:
@@ -9098,7 +9268,7 @@ func set_seams(cells: Array, adding: bool) -> void:
 	if ObjectTerrain.has_objects(tileset):
 		restore = ObjectTerrain.expand_cells(tilemap, changed)
 	if ObjectTerrain.has_mass(tileset):
-		restore = restore + tilemap.get_used_cells()
+		restore = restore + ObjectTerrain.mass_cells(tilemap)
 	undo_manager.create_action(tr("Add seams") if adding else tr("Remove seams"), UndoRedo.MERGE_DISABLE, tilemap)
 	undo_manager.add_do_method(BetterTileEditor, &"restore_seams", tilemap, after)
 	if adding:
