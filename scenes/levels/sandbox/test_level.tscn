@@ -23,9 +23,9 @@ Vector2i(9, 4): true
 }
 
 [node name="Props" type="TileMapLayer" parent="Environment" unique_id=514381664]
-tile_map_data = PackedByteArray("AAAIAAMAAgAIAAcAAAA=")
+tile_map_data = PackedByteArray("AAAIAAMAAgAIAAcAAAD4/wMAAAAiAAUAAAA=")
 tile_set = ExtResource("1_lacop")
 
 [node name="Items" type="TileMapLayer" parent="." unique_id=1325297148]
-tile_map_data = PackedByteArray("AAAIAAMAAgAIAAcAAAA=")
+tile_map_data = PackedByteArray("AAAIAAMAAgAIAAcAAAD4/wQAAwAAAAAAAQA=")
 tile_set = ExtResource("1_lacop")

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bv8fn3tw737lu" path="res://assets/environment/dungeon/blue_stone_dungeon_tileset_atlas.png" id="1_eycbo"]
 [ext_resource type="Texture2D" uid="uid://dhrhsafelba07" path="res://assets/environment/dungeon/blue_dungeon_water_edge_and_pool_tiles.png" id="2_5g6vx"]
 [ext_resource type="Texture2D" uid="uid://drmwyokkpnkpe" path="res://assets/environment/dungeon/colored_gemmed_necklace_spritesheet.png" id="3_5g6vx"]
+[ext_resource type="PackedScene" uid="uid://cnp4odihcn360" path="res://scenes/interactables/pressure_plate.tscn" id="4_y53or"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b2bwg"]
 texture = ExtResource("1_eycbo")
@@ -1819,11 +1820,15 @@ texture = ExtResource("3_5g6vx")
 22:9/0 = 0
 23:9/0 = 0
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_a51w5"]
+scenes/1/scene = ExtResource("4_y53or")
+
 [resource]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_b2bwg")
 sources/1 = SubResource("TileSetAtlasSource_tswkk")
 sources/2 = SubResource("TileSetAtlasSource_y53or")
+sources/3 = SubResource("TileSetScenesCollectionSource_a51w5")
 metadata/_better_terrain = {
 &"decoration": ["Decoration", Color(0.4117647, 0.4117647, 0.4117647, 1), 3, [], {
 &"path": "res://addons/better-tile-editor/icons/Decoration.svg"

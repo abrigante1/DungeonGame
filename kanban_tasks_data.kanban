@@ -12,14 +12,18 @@
 			"title": "Todo",
 			"tasks": [
 				"4d7b1106-f903-4452-b425-0d3b69aa829a",
-				"ea6099f1-0a58-41a0-979a-6fa6b66772bd"
+				"ea6099f1-0a58-41a0-979a-6fa6b66772bd",
+				"99be205f-b5fb-42ed-82f0-0fff6be0914a",
+				"671451c5-0b70-4e3c-a831-666b7d33d23e",
+				"cbb7fcae-bace-40f0-a6eb-c16b41fbd02e",
+				"d29dca82-35bb-4c3a-ae37-9ab83fb28ada"
 			]
 		},
 		{
 			"uuid": "72416c0a-c61c-447b-bdd3-203ef6c94d1d",
 			"title": "Doing",
 			"tasks": [
-				"671451c5-0b70-4e3c-a831-666b7d33d23e"
+				"79e653d2-50c7-4e7a-9f51-1b4981741963"
 			]
 		},
 		{
@@ -71,6 +75,34 @@
 		{
 			"uuid": "671451c5-0b70-4e3c-a831-666b7d33d23e",
 			"title": "Composite States",
+			"description": "",
+			"category": "01e3b43e-1342-4529-9b69-b66c3d858ec4",
+			"steps": []
+		},
+		{
+			"uuid": "99be205f-b5fb-42ed-82f0-0fff6be0914a",
+			"title": "Improved Debug UI",
+			"description": "",
+			"category": "01e3b43e-1342-4529-9b69-b66c3d858ec4",
+			"steps": []
+		},
+		{
+			"uuid": "cbb7fcae-bace-40f0-a6eb-c16b41fbd02e",
+			"title": "Objects",
+			"description": "stuff that exists in game - items, pickups, etc.",
+			"category": "01e3b43e-1342-4529-9b69-b66c3d858ec4",
+			"steps": []
+		},
+		{
+			"uuid": "d29dca82-35bb-4c3a-ae37-9ab83fb28ada",
+			"title": "Interactables",
+			"description": "things I can interact with to peform an action\n\n(are these objects?)",
+			"category": "01e3b43e-1342-4529-9b69-b66c3d858ec4",
+			"steps": []
+		},
+		{
+			"uuid": "79e653d2-50c7-4e7a-9f51-1b4981741963",
+			"title": "Walk on Pressure Plate and Make Obelisk Rise",
 			"description": "",
 			"category": "01e3b43e-1342-4529-9b69-b66c3d858ec4",
 			"steps": []

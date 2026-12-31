@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cnp4odihcn360"]
+
+[ext_resource type="Script" uid="uid://c637767e1vin0" path="res://scenes/interactables/pressure_plate.gd" id="1_7aunv"]
+[ext_resource type="Texture2D" uid="uid://bv8fn3tw737lu" path="res://assets/environment/dungeon/blue_stone_dungeon_tileset_atlas.png" id="2_bwcqb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1s0e"]
+atlas = ExtResource("2_bwcqb")
+region = Rect2(656, 288, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yww8c"]
+atlas = ExtResource("2_bwcqb")
+region = Rect2(624, 288, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkqtr"]
+atlas = ExtResource("2_bwcqb")
+region = Rect2(640, 288, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1eyyu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1s0e")
+}],
+"loop": 0,
+"name": &"pressed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yww8c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkqtr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1s0e")
+}],
+"loop": 0,
+"name": &"pressing",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yww8c")
+}],
+"loop": 0,
+"name": &"unpressed",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1eyyu"]
+size = Vector2(16, 16)
+
+[node name="PressurePlate" type="Node2D" unique_id=1616498087]
+script = ExtResource("1_7aunv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1734283186]
+sprite_frames = SubResource("SpriteFrames_1eyyu")
+animation = &"pressing"
+frame = 2
+frame_progress = 1.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=581749419]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1550986906]
+shape = SubResource("RectangleShape2D_1eyyu")
