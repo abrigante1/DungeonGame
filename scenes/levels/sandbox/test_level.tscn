@@ -1,6 +1,9 @@
 [gd_scene format=4 uid="uid://kv6y7cx38oer"]
 
 [ext_resource type="TileSet" uid="uid://bgji4sxc247rs" path="res://scenes/levels/dungeon_tile-set.tres" id="1_lacop"]
+[ext_resource type="Script" uid="uid://dol0tpr0lidb2" path="res://scenes/levels/sandbox/puzzle_controller.gd" id="2_kjdx5"]
+[ext_resource type="PackedScene" uid="uid://cnp4odihcn360" path="res://scenes/interactables/pressure_plate.tscn" id="3_66wde"]
+[ext_resource type="PackedScene" uid="uid://ckedf3q6uy2ap" path="res://scenes/environment/obelisk.tscn" id="4_b2bwg"]
 
 [node name="TestLevel" type="Node2D" unique_id=190406314]
 
@@ -23,9 +26,20 @@ Vector2i(9, 4): true
 }
 
 [node name="Props" type="TileMapLayer" parent="Environment" unique_id=514381664]
-tile_map_data = PackedByteArray("AAAIAAMAAgAIAAcAAAD4/wMAAAAiAAUAAAA=")
+tile_map_data = PackedByteArray("AAAIAAMAAgAIAAcAAAA=")
 tile_set = ExtResource("1_lacop")
 
 [node name="Items" type="TileMapLayer" parent="." unique_id=1325297148]
-tile_map_data = PackedByteArray("AAAIAAMAAgAIAAcAAAD4/wQAAwAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAAIAAMAAgAIAAcAAAA=")
 tile_set = ExtResource("1_lacop")
+
+[node name="Objects" type="Node" parent="." unique_id=702720149]
+
+[node name="PuzzleController" type="Node" parent="Objects" unique_id=1973318071]
+script = ExtResource("2_kjdx5")
+
+[node name="PressurePlate" parent="Objects" unique_id=1616498087 instance=ExtResource("3_66wde")]
+position = Vector2(-120, 64)
+
+[node name="Obelisk" parent="Objects" unique_id=2014288724 instance=ExtResource("4_b2bwg")]
+position = Vector2(-120, 48)

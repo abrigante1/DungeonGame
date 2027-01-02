@@ -1,4 +1,4 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://ia4agsmwydvb"]
 
 [ext_resource type="TileSet" path="res://addons/better-tile-editor/demos/tilesets/decoration.tres" id="1_cicb7"]
 

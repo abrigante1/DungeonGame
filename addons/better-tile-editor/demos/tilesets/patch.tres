@@ -1,6 +1,6 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://ejr5hoh3n361"]
 
-[ext_resource type="Texture2D" path="res://addons/better-tile-editor/demos/tilesets/patch.png" id="1_g37p6"]
+[ext_resource type="Texture2D" uid="uid://32ly6won48e4" path="res://addons/better-tile-editor/demos/tilesets/patch.png" id="1_g37p6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_56bcy"]
 texture = ExtResource("1_g37p6")

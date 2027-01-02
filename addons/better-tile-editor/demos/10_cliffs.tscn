@@ -1,7 +1,7 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://dggp24cagwh4s"]
 
 [ext_resource type="TileSet" path="res://addons/better-tile-editor/demos/tilesets/cliffs.tres" id="1_ja6yq"]
-[ext_resource type="Script" path="res://addons/better-tile-editor/CliffFacesLayer.gd" id="2_kpkgh"]
+[ext_resource type="Script" uid="uid://7kv5ag0ewr4q" path="res://addons/better-tile-editor/CliffFacesLayer.gd" id="2_kpkgh"]
 
 [node name="Cliffs" type="Node2D" unique_id=1871180413]
 
@@ -20,6 +20,7 @@ texture_filter = 1
 tile_map_data = PackedByteArray("AAADAAwAAAAAAAUAAAAEAAwAAAABAAUAAAAFAAwAAAACAAUAAAAGAAwAAAABAAUAAAAHAAwAAAACAAUAAAAIAAwAAAABAAUAAAAJAAwAAAACAAUAAAAKAAwAAAABAAUAAAALAAwAAAACAAUAAAAMAAwAAAABAAUAAAANAAwAAAACAAUAAAAOAAwAAAADAAUAAAASAA4AAAAAAAUAAAATAA4AAAABAAUAAAAUAA4AAAACAAUAAAAVAA4AAAADAAUAAAAWAAoAAAABAAUAAAAXAAoAAAACAAUAAAAYAAoAAAABAAUAAAAZAA4AAAAAAAUAAAAaAA4AAAABAAUAAAAbAA4AAAACAAUAAAAcAA4AAAADAAUAAAA=")
 tile_set = ExtResource("1_ja6yq")
 script = ExtResource("2_kpkgh")
+passageData = PackedStringArray("is_stairs", "is_rope")
 metadata/_better_terrain_support = true
 metadata/_edit_lock_ = true
 
@@ -34,6 +35,7 @@ texture_filter = 1
 tile_map_data = PackedByteArray("AAAFAAgAAAAAAAQAAAAFAAkAAAAAAAUAAAAGAAgAAAABAAQAAAAGAAkAAAABAAUAAAAHAAgAAAACAAQAAAAHAAkAAAACAAUAAAAIAAgAAAABAAQAAAAIAAkAAAABAAUAAAAJAAgAAAACAAQAAAAJAAkAAAACAAUAAAAKAAgAAAADAAQAAAAKAAkAAAADAAUAAAAVAAgAAAAAAAQAAAAVAAkAAAAAAAUAAAAWAAgAAAABAAQAAAAWAAkAAAABAAUAAAAXAAgAAAACAAQAAAAXAAkAAAACAAUAAAAYAAgAAAABAAQAAAAYAAkAAAABAAUAAAAZAAgAAAACAAQAAAAZAAkAAAACAAUAAAAaAAgAAAADAAQAAAAaAAkAAAADAAUAAAA=")
 tile_set = ExtResource("1_ja6yq")
 script = ExtResource("2_kpkgh")
+passageData = PackedStringArray("is_stairs", "is_rope")
 metadata/_better_terrain_support = true
 metadata/_edit_lock_ = true
 

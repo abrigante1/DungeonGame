@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dhrhsafelba07" path="res://assets/environment/dungeon/blue_dungeon_water_edge_and_pool_tiles.png" id="2_5g6vx"]
 [ext_resource type="Texture2D" uid="uid://drmwyokkpnkpe" path="res://assets/environment/dungeon/colored_gemmed_necklace_spritesheet.png" id="3_5g6vx"]
 [ext_resource type="PackedScene" uid="uid://cnp4odihcn360" path="res://scenes/interactables/pressure_plate.tscn" id="4_y53or"]
+[ext_resource type="PackedScene" uid="uid://ckedf3q6uy2ap" path="res://scenes/environment/obelisk.tscn" id="5_a51w5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b2bwg"]
 texture = ExtResource("1_eycbo")
@@ -1822,6 +1823,7 @@ texture = ExtResource("3_5g6vx")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_a51w5"]
 scenes/1/scene = ExtResource("4_y53or")
+scenes/2/scene = ExtResource("5_a51w5")
 
 [resource]
 physics_layer_0/collision_layer = 1
@@ -1838,10 +1840,10 @@ metadata/_better_terrain = {
 &"path": "res://addons/better-tile-editor/icons/SingleTile.svg"
 }, "", {
 &"tile": {
-&"alt": 0,
-&"coord": [11, 7],
+&"alt": 2,
+&"coord": [0, 0],
 &"size": [1, 1],
-&"source": 2
+&"source": 3
 }
 }],
 &"terrains": [["Walls", Color(0.5998952, 0.21540645, 0.9888568, 1), 0, [], {

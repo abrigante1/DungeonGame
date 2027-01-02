@@ -1,4 +1,4 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://cab3krg421fmx"]
 
 [ext_resource type="TileSet" path="res://addons/better-tile-editor/demos/tilesets/match_vertices.tres" id="1_gyad2"]
 
