@@ -9,7 +9,8 @@ extends Node2D
 
 var was_triggered: bool = false; 
 
-signal pressed;
+signal activated;
+signal deactivated;
 
 func _ready() -> void:
 	# Initialize Animation Data
@@ -30,6 +31,7 @@ func on_pressed(body: Node2D) -> void:
 	if not is_pressed:
 		is_pressed = true;
 		animated_sprite.play("pressing");
+		activated.emit();
 
 func on_unpressed(body: Node2D) -> void:
 	if body is not Player:
@@ -38,4 +40,5 @@ func on_unpressed(body: Node2D) -> void:
 	if is_pressed:
 		is_pressed = false;
 		animated_sprite.play_backwards("pressing");
+		deactivated.emit();
 		

@@ -55,4 +55,5 @@ stats = SubResource("Resource_hf2it")
 zoom = Vector2(2.5, 2.5)
 
 [node name="Player" parent="." unique_id=216847404 instance=ExtResource("1_espmd")]
+z_index = 1
 position = Vector2(0, -8)
